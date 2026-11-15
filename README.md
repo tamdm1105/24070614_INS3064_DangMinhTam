@@ -4,6 +4,25 @@ Student: Dang Minh Tam · ID: 24070614
 
 A MySQL database for a university course registration system: 6 tables, constraints and realistic sample data (Vietnamese names).
 
+## Homework 10: PHP with MySQL (Contact Manager)
+
+`contact_manager/` is a CRUD app on PDO (MySQL), every query a prepared statement:
+
+| File | Purpose |
+|---|---|
+| `setup.sql` | Creates `contact_manager.contacts` (UNIQUE email, `group_name` default `General`, auto `created_at`/`updated_at`) + 7 sample contacts. Re-runnable (resets the table). |
+| `config.php` | DB constants, shared PDO via `db()` (`ERRMODE_EXCEPTION`, `FETCH_ASSOC`, real prepares), `session_start()`, friendly page if the DB is down. |
+| `functions.php` | `e()` (htmlspecialchars), flash messages, CSRF token, `findContact()`, shared add/edit validation. |
+| `header.php` / `footer.php` / `form.php` | Shared layout, one-time flash box, the add/edit form (sticky values, per-field errors). |
+| `index.php` | List with search (name or email; `%`/`_` matched literally), sortable columns (whitelisted `ORDER BY`), total count, zebra rows, Edit \| Delete. |
+| `add.php` / `edit.php` | Server-side validation (name required, `FILTER_VALIDATE_EMAIL` + unique email, phone format, group whitelist) → redirect with flash. Unknown id → 404 "Contact not found". |
+| `delete.php` | GET = confirmation page with the contact's details; only POST deletes. |
+| `style.css` | Responsive layout (table scrolls sideways on phones). |
+
+**XAMPP:** copy `contact_manager/` to `htdocs/INS3064/`, import `setup.sql` in phpMyAdmin, open `http://localhost/INS3064/contact_manager/`. Settings in `config.php` default to `localhost` / `root` / empty password.
+
+`homework10.zip` (LMS upload) contains the `contact_manager/` folder. Test: `python3 tests/test-contact-manager.py` — MySQL 8.4 + PHP 8.3/Apache containers (builds `ins3064-php-pdo:8.3` with `pdo_mysql` on first run); 16 tests for schema, search, sort, add/edit/delete, validation (incl. column length limits), flash, CSRF, escaping, 404s, 403 on partials and zero PHP warnings.
+
 ## Homework 9: Error Handling and Debugging (Robust Calculator)
 
 `session09/calculator.php` is a single-file PHP calculator (`+ - * / % **`, sticky form, division shown to 4 decimals):
