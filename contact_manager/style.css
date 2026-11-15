@@ -1,0 +1,60 @@
+/* Contact Manager — responsive styles (desktop + basic mobile). */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, Arial, sans-serif; background: #f2f4f8; color: #1f2937; line-height: 1.5; }
+a { color: #2563eb; }
+
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 24px; background: #1e3a8a; }
+.topbar .brand { color: #fff; font-weight: 700; font-size: 1.2rem; text-decoration: none; }
+.container { max-width: 1000px; margin: 0 auto; padding: 24px 16px; }
+.footer { text-align: center; color: #6b7280; font-size: .85rem; padding: 16px; }
+h1 { margin: 0 0 16px; font-size: 1.6rem; }
+
+.card { background: #fff; border-radius: 10px; padding: 20px; box-shadow: 0 2px 8px rgba(0, 0, 0, .08); }
+.card.empty { color: #6b7280; text-align: center; }
+
+.btn { display: inline-block; padding: 9px 16px; border: 0; border-radius: 6px; background: #2563eb; color: #fff;
+       font-size: .95rem; text-decoration: none; cursor: pointer; }
+.btn:hover { filter: brightness(1.1); }
+.btn-secondary { background: #6b7280; }
+.btn-danger { background: #dc2626; }
+
+/* Flash + validation messages */
+.flash { padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; border-left: 5px solid; }
+.flash-success { background: #e7f7ec; border-color: #16a34a; color: #14532d; }
+.flash-error { background: #fdeaea; border-color: #dc2626; color: #7f1d1d; }
+.field-error { color: #b91c1c; font-size: .9rem; margin: 4px 0 0; }
+.warning-text { color: #b45309; font-weight: 600; }
+
+/* Search + list */
+.search { display: flex; gap: 8px; margin-bottom: 8px; }
+.search input { flex: 1; min-width: 0; }
+.count { color: #4b5563; margin: 8px 0 12px; }
+.table-wrap { overflow-x: auto; background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0, 0, 0, .08); }
+table.contacts { width: 100%; border-collapse: collapse; }
+.contacts th, .contacts td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e5e7eb; white-space: nowrap; }
+.contacts th { background: #eef2ff; }
+.contacts th a { color: #1e3a8a; text-decoration: none; }
+.contacts tbody tr:nth-child(even) { background: #f9fafb; }   /* zebra striping */
+.contacts tbody tr:hover { background: #eff6ff; }
+.row-actions a.danger { color: #dc2626; }
+.tag { background: #e0e7ff; color: #3730a3; padding: 2px 8px; border-radius: 999px; font-size: .85rem; }
+
+/* Forms */
+.form { display: flex; flex-direction: column; max-width: 560px; }
+.form label { font-weight: 600; margin-top: 12px; }
+.req { color: #dc2626; }
+input, select, textarea { font: inherit; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 6px; width: 100%; }
+.form .invalid { border-color: #dc2626; background: #fff7f7; }
+.actions { display: flex; gap: 8px; margin-top: 18px; }
+
+/* Delete confirmation */
+.details { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; }
+.details dt { font-weight: 600; color: #4b5563; }
+.details dd { margin: 0; }
+
+@media (max-width: 600px) {
+    .topbar { padding: 10px 16px; }
+    .search { flex-wrap: wrap; }
+    .search .btn { flex: 1; text-align: center; }
+    .contacts th, .contacts td { padding: 8px; font-size: .9rem; }
+}
