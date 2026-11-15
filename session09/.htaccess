@@ -1,0 +1,4 @@
+# Keep the calculator error log private (Apache 2.4 / XAMPP).
+<FilesMatch "\.log$">
+    Require all denied
+</FilesMatch>
