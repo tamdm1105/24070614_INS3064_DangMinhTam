@@ -107,6 +107,14 @@ Sample data: 9 books, 8 authors, 6 publishers, 7 categories (2 sub-genres), 6 cu
 
 **phpMyAdmin:** first import `university_db.sql` (below), select `university_db`, open the **SQL** tab and paste `university_queries.sql`.
 
+## Homework 1: Introduction to PHP (Personal Portfolio)
+
+`session01/portfolio.php` is a single self-contained page: name, student ID, bio and a profile-photo placeholder, education (2 entries), 6 skills with a self-assessed level and progress bar, hobbies, and a footer `Last updated: <?= date('d M Y, H:i') ?>` generated on every request. All data sits in PHP variables at the top of the file and is printed with `echo` / `<?= ?>`; string interpolation (`"$name · Portfolio"`, `"Hi, I'm {$name}"`) and concatenation are both used. Embedded CSS only (no frameworks), responsive.
+
+- **Homework 1 demo:** _add the YouTube/Drive link here_
+- **Run:** XAMPP → `http://localhost/INS3064/session01/portfolio.php`, or `php -S localhost:8000` inside `session01/`.
+- **Test:** `python3 tests/test-portfolio.py` (PHP 8.3 + Apache container).
+
 ## Files (Homework 4)
 
 | File | Purpose |
