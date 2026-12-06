@@ -28,7 +28,6 @@ final class CategoryController extends Controller
 
     public function store(): void
     {
-        $this->requireCsrf();
         [$values, $errors] = $this->categories->validate($_POST);
         if (!$errors) {
             $this->categories->create($values);
@@ -49,7 +48,6 @@ final class CategoryController extends Controller
 
     public function update(): void
     {
-        $this->requireCsrf();
         $id = $this->inputId(INPUT_POST);
         if ($id === null || $this->categories->find($id) === null) {
             $this->notFound('Category');
@@ -68,7 +66,6 @@ final class CategoryController extends Controller
     public function delete(): void
     {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $this->requireCsrf();
             $id = $this->inputId(INPUT_POST);
             $deleted = $id !== null && $this->categories->delete($id);
             flash($deleted ? 'success' : 'error', $deleted ? 'Category deleted successfully.' : 'Category not found — nothing was deleted.');

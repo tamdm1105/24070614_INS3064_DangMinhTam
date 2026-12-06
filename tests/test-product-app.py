@@ -17,7 +17,7 @@ from php_mysql_stack import Stack  # noqa: E402
 
 APP_DIR = pathlib.Path(__file__).resolve().parent.parent / "product_app"
 STACK = Stack("hw12", APP_DIR, 18120, "product_app", copy=True)
-CSRF = re.compile(r'name="csrf" value="([0-9a-f]{64})"')
+CSRF = re.compile(r'name="csrf_token" value="([0-9a-f]{64})"')
 
 
 def png(width=2, height=2):
@@ -49,9 +49,11 @@ class ProductAppTests(unittest.TestCase):
         STACK.import_sql(APP_DIR / "sql/schema.sql")  # 5 categories, 24 products
         for name in self.uploads():  # files from earlier tests
             (pathlib.Path(STACK.served_dir) / "public/uploads" / name).unlink()
+        for f in (pathlib.Path(STACK.served_dir) / "storage/ratelimit").glob("*.json"):
+            f.unlink()
         self.client = STACK.client()
         login_form = self.get(route("/login"))[1]
-        self.client.post(route("/login"), {"csrf": CSRF.search(login_form).group(1), "login": "demo", "password": "Demo@12345"})
+        self.client.post(route("/login"), {"csrf_token": CSRF.search(login_form).group(1), "login": "demo", "password": "Demo@12345"})
 
     # ---- helpers ----
     def get(self, page):
@@ -62,7 +64,7 @@ class ProductAppTests(unittest.TestCase):
         return CSRF.search(self.get(route("/products/create"))[1]).group(1)
 
     def post(self, path, fields, files=None, csrf=True):
-        fields = {"csrf": self.token(), **fields} if csrf else fields
+        fields = {"csrf_token": self.token(), **fields} if csrf else fields
         _, url, body, _ = self.client.post(route(path), fields, files)
         return url, body
 
@@ -75,7 +77,8 @@ class ProductAppTests(unittest.TestCase):
         return {"name": "Bàn phím Akko", "price": "1290000", "category_id": "3", "description": "Switch Jelly Pink.", **overrides}
 
     def uploads(self):
-        return sorted(p.name for p in (pathlib.Path(STACK.served_dir) / "public/uploads").iterdir() if p.name != ".gitkeep")
+        return sorted(p.name for p in (pathlib.Path(STACK.served_dir) / "public/uploads").iterdir()
+                      if p.name not in (".gitkeep", ".htaccess"))
 
     # ---- structure ----
     def test_required_files_exist(self):
@@ -151,7 +154,8 @@ class ProductAppTests(unittest.TestCase):
         self.assertEqual(self.uploads(), [])
 
     def test_csrf_and_escaping(self):
-        self.post("/products/store", self.product(), csrf=False)
+        status, _, _, _ = self.client.post(route("/products/store"), self.product())
+        self.assertEqual(status, 403)
         self.assertEqual(STACK.sql("SELECT COUNT(*) FROM products"), "24")
         self.post("/products/store", self.product(name="<img src=x onerror=alert(1)>"))
         html = self.get("public/")[1]

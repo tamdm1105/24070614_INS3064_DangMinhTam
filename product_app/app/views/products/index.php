@@ -1,6 +1,6 @@
 <?php
 /* Product list. Expects: $result (items,total,page,pages), $categories (id => name), $q, $categoryId. */
-$filters = array_filter(['q' => $q, 'category_id' => $categoryId]);   // kept on every pagination link
+$filters = array_filter(['q' => $q, 'category_id' => $categoryId], static fn($v) => $v !== '' && $v !== null);   // kept on every pagination link
 $pageUrl = static fn(int $p): string => url('/products', $filters + ['page' => $p]);
 ?>
 <div class="page-head">

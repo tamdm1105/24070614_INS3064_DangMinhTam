@@ -15,8 +15,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 from php_mysql_stack import Client, Stack  # noqa: E402
 
 APP_DIR = pathlib.Path(__file__).resolve().parent.parent / "product_app"
-STACK = Stack("hw13", APP_DIR, 18130, "product_app")
-CSRF = re.compile(r'name="csrf" value="([0-9a-f]{64})"')
+STACK = Stack("hw13", APP_DIR, 18130, "product_app", copy=True)
+CSRF = re.compile(r'name="csrf_token" value="([0-9a-f]{64})"')
 
 
 def route(path, **params):
@@ -34,6 +34,8 @@ class AuthTests(unittest.TestCase):
 
     def setUp(self):
         STACK.import_sql(APP_DIR / "sql/schema.sql")  # demo / Demo@12345
+        for f in (pathlib.Path(STACK.served_dir) / "storage/ratelimit").glob("*.json"):
+            f.unlink()  # login rate-limit counters from earlier tests
         self.client = STACK.client()
 
     # ---- helpers ----
@@ -42,7 +44,7 @@ class AuthTests(unittest.TestCase):
 
     def post(self, path, fields, client=None, token_page="/login"):
         client = client or self.client
-        return client.post(route(path), {"csrf": self.csrf(client, token_page), **fields})
+        return client.post(route(path), {"csrf_token": self.csrf(client, token_page), **fields})
 
     def login(self, login="demo", password="Demo@12345", remember=False, client=None):
         fields = {"login": login, "password": password, **({"remember": "1"} if remember else {})}
@@ -63,8 +65,7 @@ class AuthTests(unittest.TestCase):
             _, url, body, _ = self.client.get(route(page))
             self.assertIn("route=%2Flogin", url, page)
             self.assertIn("Please log in to continue.", body)
-        _, url, _, _ = self.client.post(route("/products/store"), {"name": "x", "price": "1"})
-        self.assertIn("route=%2Flogin", url)
+        self.assertEqual(self.client.post(route("/products/store"), {"name": "x", "price": "1"})[0], 403)  # no token
         self.assertEqual(STACK.sql("SELECT COUNT(*) FROM products"), "24")
 
     def test_logged_in_users_cannot_open_login_or_register(self):
@@ -97,11 +98,11 @@ class AuthTests(unittest.TestCase):
     # ---- login / session ----
     def test_login_with_username_or_email_and_session_regenerated(self):
         self.client.get(route("/login"))
-        before = self.client.cookie("PHPSESSID").value
+        before = self.client.cookie("product_app_session").value
         _, url, body, _ = self.login()
         self.assertIn("route=%2Fproducts", url)
         self.assertIn("Welcome back, demo!", body)
-        self.assertNotEqual(self.client.cookie("PHPSESSID").value, before)  # session_regenerate_id(true)
+        self.assertNotEqual(self.client.cookie("product_app_session").value, before)  # session_regenerate_id(true)
         other = STACK.client()
         self.login("demo@example.com", client=other)
         self.assertTrue(self.logged_in(other))
@@ -117,6 +118,7 @@ class AuthTests(unittest.TestCase):
         raw = Client(STACK.base, follow=False)
         _, _, _, headers = raw.get(route("/login"))
         cookie = headers.get("Set-Cookie")
+        self.assertTrue(cookie.startswith("product_app_session="), cookie)
         self.assertIn("HttpOnly", cookie)
         self.assertIn("SameSite=Lax", cookie)
 
@@ -129,7 +131,7 @@ class AuthTests(unittest.TestCase):
     def test_remember_me_sets_hashed_token_and_auto_logs_in(self):
         raw = Client(STACK.base, follow=False)
         token = self.csrf(raw)
-        _, _, _, headers = raw.post(route("/login"), {"csrf": token, "login": "demo", "password": "Demo@12345", "remember": "1"})
+        _, _, _, headers = raw.post(route("/login"), {"csrf_token": token, "login": "demo", "password": "Demo@12345", "remember": "1"})
         set_cookie = next(h for h in headers.get_all("Set-Cookie") if h.startswith("remember_me="))
         for flag in ["HttpOnly", "SameSite=Lax", "Max-Age=2592000", "path=/"]:
             self.assertIn(flag, set_cookie)
@@ -141,10 +143,13 @@ class AuthTests(unittest.TestCase):
         browser = STACK.client()  # new browser: no session, only the cookie
         _, _, _, headers = browser.request(route("/products"), headers={"Cookie": f"remember_me={value}"})
         self.assertTrue(self.logged_in(browser))
-        self.assertNotEqual(STACK.sql("SELECT remember_token FROM users WHERE username='demo'"),
-                            hashlib.sha256(secret.encode()).hexdigest())  # rotated after use
+        tabs = [STACK.client() for _ in range(3)]  # several tabs restoring at once all stay logged in (no rotation race)
+        for tab in tabs:
+            tab.request(route("/products"), headers={"Cookie": f"remember_me={value}"})
+        self.assertTrue(all(self.logged_in(tab) for tab in tabs))
 
-        thief = STACK.client()  # the old cookie no longer works
+        self.post("/logout", {}, client=browser, token_page="/products")
+        thief = STACK.client()  # after logout the copied cookie no longer works
         _, url, _, _ = thief.request(route("/products"), headers={"Cookie": f"remember_me={value}"})
         self.assertIn("route=%2Flogin", url)
 
@@ -160,7 +165,7 @@ class AuthTests(unittest.TestCase):
 
     def test_logout_requires_post_with_csrf(self):
         self.login()
-        self.client.post(route("/logout"), {})
+        self.assertEqual(self.client.post(route("/logout"), {})[0], 403)
         self.assertTrue(self.logged_in())
         self.assertEqual(self.client.get(route("/logout"))[0], 405)
 

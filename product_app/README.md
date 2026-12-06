@@ -2,12 +2,13 @@
 
 Dang Minh Tam · 24070614
 
-MVC web app (same structure as Homework 11) for managing products and categories: full CRUD, image upload, pagination, search and category filter (Homework 12), behind a login system with sessions and a remember-me cookie (Homework 13).
+MVC web app (same structure as Homework 11) for managing products and categories: full CRUD, image upload, pagination, search and category filter (Homework 12), behind a login system with sessions and a remember-me cookie (Homework 13), hardened against CSRF, XSS, SQL injection, brute force and malicious uploads (Homework 14 — see [`SECURITY_CHECKLIST.md`](SECURITY_CHECKLIST.md)).
 
 ## Demo videos
 
 - **Homework 12 demo:** _add the YouTube/Drive link here_
 - **Homework 13 demo:** _add the YouTube/Drive link here_
+- **Homework 14 demo:** _add the YouTube/Drive link here_
 
 ## Setup (XAMPP)
 
@@ -15,7 +16,7 @@ MVC web app (same structure as Homework 11) for managing products and categories
 2. phpMyAdmin → **Import** → `sql/schema.sql` (creates `product_app` with a demo user, 5 categories and 24 products).
 3. Open `http://localhost/INS3064/product_app/` (it forwards to `public/`) and log in as **`demo` / `Demo@12345`**, or register a new account.
 4. Database settings: `config/database.php` (default `localhost`, `root`, empty password).
-5. Make sure Apache can write to `public/uploads/` (it can by default on XAMPP for Windows).
+5. Make sure Apache can write to `public/uploads/` and `storage/ratelimit/` (it can by default on XAMPP for Windows).
 
 ## Features (Homework 12)
 
@@ -37,12 +38,27 @@ MVC web app (same structure as Homework 11) for managing products and categories
 |---|---|
 | Register (username, email, password ≥ 8, confirm): unique username/email, `password_hash(PASSWORD_DEFAULT)`, then redirect to login with a success message | `AuthController::register()`, `UserModel::validateRegistration()` |
 | Login with username **or** email, `password_verify()`, generic error on failure, `session_regenerate_id(true)`, `user_id` + `username` in `$_SESSION` | `AuthController::login()`, `Auth::login()` |
-| Remember me (30 days): cookie `remember_me` = `<user id>:<random 64-hex token>` with `httponly`, `samesite=Lax`, `secure` on HTTPS; only `hash('sha256', token)` is stored in `users.remember_token`; auto-login when there is no session; token rotated on every use | `Auth::rememberMe()`, `Auth::validateRememberMe()` |
+| Remember me (30 days): cookie `remember_me` = `<user id>:<random 64-hex token>` with `httponly`, `samesite=Lax`, `secure` on HTTPS; only `hash('sha256', token)` is stored in `users.remember_token`; auto-login when there is no session; new token on every login, cleared on logout / password change | `Auth::rememberMe()`, `Auth::validateRememberMe()` |
 | Logout (POST + CSRF): clears the DB token, deletes the cookie, `session_destroy()`, redirect to login | `Auth::logout()` |
 | Protected routes: all product/category/profile routes need login → redirect to `/login`; logged-in users are sent away from login/register | `Router` access flags (`Router::AUTH`, `Router::GUEST`), `public/index.php` |
 | Profile (username, email, registration date) + email update; change password (verify current, hash new, old remember-me cookies invalidated) | `UserController`, `views/user/*` |
 | Flash messages in `$_SESSION`, shown once | `helpers.php`, `layout.php` |
-| Session hardening: `HttpOnly` + `SameSite=Lax` session cookie, `session.use_strict_mode`, 30-minute idle timeout, session bound to the browser's User-Agent (a stolen session id used from another browser is dropped) | `public/index.php`, `Auth::boot()` |
+| Session hardening: `HttpOnly` + `SameSite=Lax` session cookie, `session.use_strict_mode`, 30-minute idle timeout, session bound to the browser's User-Agent (a stolen session id replayed from another browser is dropped) | `public/index.php`, `Auth::boot()` |
+
+## Features (Homework 14: security)
+
+Full audit with file references: [`SECURITY_CHECKLIST.md`](SECURITY_CHECKLIST.md).
+
+| Requirement | Where |
+|---|---|
+| CSRF on all forms: per-session token `$_SESSION['csrf_token']`, hidden field `csrf_token`, checked with `hash_equals()` on **every POST** before any controller → `403 Forbidden` | `app/core/Csrf.php`, `Router::dispatch()` |
+| Output escaping: `htmlspecialchars($v, ENT_QUOTES, 'UTF-8')` via `e()` in every view (tables, form values, titles, errors, image `alt`) | `helpers.php`, `app/views/**` |
+| SQL injection: only static prepared statements (no interpolation, even for column names / optional filters), `ATTR_EMULATE_PREPARES = false` | `app/models/*`, `Database.php` |
+| Security headers on every response (the five from the sheet) + `X-Powered-By` removed; static files get them from `public/.htaccess` | `app/core/Security.php`, `public/index.php`, `public/.htaccess` |
+| Login rate limit: 5 failures per IP in 15 min → "Too many login attempts. Please try again in X minutes.", reset on success; stored in `storage/ratelimit/*.json` | `app/core/RateLimiter.php`, `Auth::attempt()` |
+| Upload: extension allowlist, `finfo` MIME, ≤ 2 MB, `getimagesize()`, random name, `public/uploads/.htaccess` blocks script execution | `ImageUploader.php` |
+
+**Demo tips:** DevTools → Network → any request → Response Headers shows the five headers. To show the CSRF 403, delete the hidden `csrf_token` input in DevTools (Elements) and submit the form.
 
 ## Architecture
 
@@ -50,18 +66,23 @@ MVC web app (same structure as Homework 11) for managing products and categories
 product_app/
 ├── index.php                 → redirects to public/
 ├── public/                   → web root: index.php (front controller + routes), css/, uploads/
-├── app/core/                 → Database (singleton), Router (+ access control), Auth, Controller (base), View, ImageUploader, helpers.php
+├── app/core/                 → Database (singleton), Router (access control + CSRF check), Auth, Csrf, Security, RateLimiter,
+│                               Controller (base), View, ImageUploader, helpers.php
 ├── app/models/               → Model (abstract), UserModel, CategoryModel, ProductModel
 ├── app/controllers/          → AuthController, UserController, CategoryController, ProductController
-├── app/views/                → layout.php, auth/*, user/*, categories/*, products/*, errors/not_found.php
+├── app/views/                → layout.php, auth/*, user/*, categories/*, products/*, errors/error.php
 ├── config/database.php
-└── sql/schema.sql            → tables + sample data
+├── sql/schema.sql            → tables + sample data
+├── storage/ratelimit/        → login attempt counters (not web-accessible)
+└── SECURITY_CHECKLIST.md
 ```
 
 Routes go through `public/index.php?route=…` (works without mod_rewrite), e.g. `?route=/login`, `?route=/products&q=dell&category_id=1&page=2`, `?route=/products/edit&id=5`, `?route=/categories`.
 
 ## Tests
 
-`python3 tests/test-product-app-auth.py` checks registration, login (username/email), session id regeneration, cookie flags, remember-me (hashed token, auto-login, rotation, stolen-cookie reuse), logout, protected/guest routes, profile and password change.
+`python3 tests/test-product-app-security.py` attacks the app: 403 on every POST route without/with a wrong token, header token accepted, stored XSS escaped on every page, static-SQL rule, injection attempts, headers on 200/302/404, rate-limit lockout and reset, polyglot upload, script in `uploads/` not executable, checklist references.
+
+`python3 tests/test-product-app-auth.py` checks registration, login (username/email), session id regeneration, cookie flags, remember-me (hashed token, auto-login, cookie useless after logout), logout, protected/guest routes, profile and password change.
 
 `python3 tests/test-product-app.py` (from the repository root) runs the app on MySQL 8.4 + PHP 8.3/Apache and checks pagination, search/filter, uploads (valid, fake, wrong extension, MIME mismatch, > 2 MB), image replacement and cleanup, category delete → `NULL`, CSRF, escaping, 404s and the 403 on source folders.
