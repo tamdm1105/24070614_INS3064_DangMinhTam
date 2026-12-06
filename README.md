@@ -107,6 +107,14 @@ Sample data: 9 books, 8 authors, 6 publishers, 7 categories (2 sub-genres), 6 cu
 
 **phpMyAdmin:** first import `university_db.sql` (below), select `university_db`, open the **SQL** tab and paste `university_queries.sql`.
 
+## Homework 2: Programming with PHP (Student Grade Calculator)
+
+`session02/grade_calculator.php` holds 7 students (associative arrays with an indexed `scores` array) and computes, per student, the average (rounded to 1 decimal), highest, lowest and letter grade (A 90–100 · B 80–89 · C 70–79 · D 60–69 · F). Functions: `calculateAverage()`, `findHighest()` / `findLowest()` (for loops), `assignGrade()` (if/elseif/else chain), `gradeClass()` (`match`). Results are sorted with `usort()` by average (highest first) and shown in a colour-coded table (Rank, Name, Scores, Average, Highest, Lowest, Grade) plus class statistics. Edge cases in the data: all 100s, all 0s, a single 0, identical scores, and an average of exactly 90.0 → A.
+
+- **Homework 2 demo:** _add the YouTube/Drive link here_
+- **Run:** XAMPP → `http://localhost/INS3064/session02/grade_calculator.php`.
+- **Test:** `python3 tests/test-grade-calculator.py` (recomputes every row in Python, checks order and edge cases).
+
 ## Homework 1: Introduction to PHP (Personal Portfolio)
 
 `session01/portfolio.php` is a single self-contained page: name, student ID, bio and a profile-photo placeholder, education (2 entries), 6 skills with a self-assessed level and progress bar, hobbies, and a footer `Last updated: <?= date('d M Y, H:i') ?>` generated on every request. All data sits in PHP variables at the top of the file and is printed with `echo` / `<?= ?>`; string interpolation (`"$name · Portfolio"`, `"Hi, I'm {$name}"`) and concatenation are both used. Embedded CSS only (no frameworks), responsive.
