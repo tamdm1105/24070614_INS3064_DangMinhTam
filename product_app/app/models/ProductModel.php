@@ -17,33 +17,32 @@ final class ProductModel extends Model
      */
     public function paginate(string $search, ?int $categoryId, int $page): array
     {
-        $where = [];
-        $params = [];
-        if ($search !== '') {
-            $where[] = 'p.name LIKE ?';
-            $params[] = '%' . addcslashes($search, '%_\\') . '%';   // user's % and _ are literal
-        }
-        if ($categoryId !== null) {
-            $where[] = 'p.category_id = ?';
-            $params[] = $categoryId;
-        }
-        $whereSql = $where ? ' WHERE ' . implode(' AND ', $where) : '';
+        // Static SQL: an empty search / NULL category simply disables that condition.
+        $filter = ' WHERE (? = \'\' OR p.name LIKE ?) AND (? IS NULL OR p.category_id = ?)';
+        $like   = '%' . addcslashes($search, '%_\\') . '%';   // user's % and _ are literal
+        $params = [[$search, PDO::PARAM_STR], [$like, PDO::PARAM_STR],
+                   [$categoryId, $categoryId === null ? PDO::PARAM_NULL : PDO::PARAM_INT],
+                   [$categoryId, $categoryId === null ? PDO::PARAM_NULL : PDO::PARAM_INT]];
 
-        $count = $this->db->prepare("SELECT COUNT(*) FROM products p$whereSql");
-        $count->execute($params);
+        $count = $this->db->prepare('SELECT COUNT(*) FROM products p' . $filter);
+        $this->bind($count, $params)->execute();
         $total = (int) $count->fetchColumn();
         $pages = max(1, (int) ceil($total / self::PER_PAGE));
         $page  = min(max(1, $page), $pages);   // clamp out-of-range page numbers
 
-        $stmt = $this->db->prepare(self::SELECT . "$whereSql ORDER BY p.created_at DESC, p.id DESC LIMIT ? OFFSET ?");
-        foreach ($params as $i => $value) {
-            $stmt->bindValue($i + 1, $value, is_int($value) ? PDO::PARAM_INT : PDO::PARAM_STR);
-        }
-        $stmt->bindValue(count($params) + 1, self::PER_PAGE, PDO::PARAM_INT);
-        $stmt->bindValue(count($params) + 2, ($page - 1) * self::PER_PAGE, PDO::PARAM_INT);
-        $stmt->execute();
+        $stmt = $this->db->prepare(self::SELECT . $filter . ' ORDER BY p.created_at DESC, p.id DESC LIMIT ? OFFSET ?');
+        $this->bind($stmt, [...$params, [self::PER_PAGE, PDO::PARAM_INT], [($page - 1) * self::PER_PAGE, PDO::PARAM_INT]])->execute();
 
         return ['items' => $stmt->fetchAll(), 'total' => $total, 'page' => $page, 'pages' => $pages];
+    }
+
+    /** Binds [value, PDO::PARAM_*] pairs to the ? placeholders in order. */
+    private function bind(\PDOStatement $stmt, array $params): \PDOStatement
+    {
+        foreach ($params as $i => [$value, $type]) {
+            $stmt->bindValue($i + 1, $value, $type);
+        }
+        return $stmt;
     }
 
     public function find(int $id): ?array

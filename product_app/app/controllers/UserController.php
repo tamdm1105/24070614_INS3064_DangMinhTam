@@ -26,7 +26,6 @@ final class UserController extends Controller
     /** POST /profile/email */
     public function updateEmail(): void
     {
-        $this->requireCsrf();
         $user  = Auth::user();
         $email = trim((string) filter_input(INPUT_POST, 'email', FILTER_UNSAFE_RAW));
         $error = $this->users->emailError($email, (int) $user['id']);
@@ -48,7 +47,6 @@ final class UserController extends Controller
     /** POST /password : verify the current password, store the new hash, sign out other devices. */
     public function changePassword(): void
     {
-        $this->requireCsrf();
         $user    = Auth::user();
         $current = (string) filter_input(INPUT_POST, 'current_password', FILTER_UNSAFE_RAW);
         $new     = (string) filter_input(INPUT_POST, 'new_password', FILTER_UNSAFE_RAW);

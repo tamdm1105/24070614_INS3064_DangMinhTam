@@ -7,6 +7,12 @@ namespace App\Models;
 final class UserModel extends Model
 {
     public const MIN_PASSWORD = 8;
+    /** Every lookup is a fixed SQL string; nothing is ever concatenated into SQL. */
+    private const FIND = [
+        'id'       => 'SELECT * FROM users WHERE id = ?',
+        'username' => 'SELECT * FROM users WHERE username = ?',
+        'email'    => 'SELECT * FROM users WHERE email = ?',
+    ];
 
     public function create(string $username, string $email, string $passwordHash): int
     {
@@ -102,10 +108,9 @@ final class UserModel extends Model
         return $password === $confirm ? [] : ['confirm_password' => 'Passwords do not match.'];
     }
 
-    /** $column is always one of the literals above, never user input. */
     private function findBy(string $column, int|string $value): ?array
     {
-        $stmt = $this->db->prepare("SELECT * FROM users WHERE $column = ?");
+        $stmt = $this->db->prepare(self::FIND[$column]);
         $stmt->execute([$value]);
         return $stmt->fetch() ?: null;
     }

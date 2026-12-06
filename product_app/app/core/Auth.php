@@ -10,13 +10,18 @@ use App\Models\UserModel;
  *
  * - login() regenerates the session id (prevents session fixation) and pins the session to the browser.
  * - Remember me: cookie "remember_me" = "<user id>:<random token>"; only SHA-256(token) is stored in users.remember_token.
- *   The token is rotated every time it is used, and cleared on logout / password change.
+ *   The token stays valid for 30 days (not rotated on use, so several tabs restoring at once cannot log the
+ *   user out); it is replaced on every new login and cleared on logout / password change.
+ * - attempt() checks credentials behind a rate limit: 5 failed logins per IP within 15 minutes lock that IP for 15 minutes.
  */
 final class Auth
 {
     public const COOKIE = 'remember_me';
     public const REMEMBER_SECONDS = 86400 * 30;   // 30 days
     public const IDLE_SECONDS = 1800;             // session expires after 30 minutes without requests
+
+    /** password_hash() of a random string; used only to keep timing equal for unknown users. */
+    private const DUMMY_HASH = '$2y$10$NgRP/JEBi/0YEgO7Io8x8O0EIITcRpU.me80x9CO8sbvMBqLNUcqW';
 
     private static ?array $user = null;
 
@@ -36,6 +41,38 @@ final class Auth
         if (self::check()) {
             $_SESSION['last_activity'] = time();
         }
+    }
+
+    /** Lockout message shown after too many failed logins. */
+    public static function lockoutMessage(int $minutes): string
+    {
+        return "Too many login attempts. Please try again in $minutes minute" . ($minutes === 1 ? '' : 's') . '.';
+    }
+
+    /**
+     * Checks a login (username or email) + password, rate-limited per client IP.
+     * @return array{0: ?array, 1: ?string} [the user on success, otherwise null + an error message]
+     */
+    public static function attempt(string $login, string $password): array
+    {
+        $limiter = self::limiter();
+        $key = 'login|' . ($_SERVER['REMOTE_ADDR'] ?? 'unknown');
+        if (!$limiter->attempt($key)) {   // counts this attempt first (atomically); refused while locked
+            return [null, self::lockoutMessage($limiter->minutesLeft($key))];
+        }
+        $user = $login !== '' ? (new UserModel())->findByLogin($login) : null;
+        // Verify against a dummy hash when the user does not exist, so both cases take the same time.
+        if (!password_verify($password, $user['password'] ?? self::DUMMY_HASH) || $user === null) {
+            $locked = $limiter->lockedFor($key) > 0;
+            return [null, $locked ? self::lockoutMessage($limiter->minutesLeft($key)) : 'Invalid username/email or password.'];
+        }
+        $limiter->clear($key);   // success resets the counter
+        return [$user, null];
+    }
+
+    public static function limiter(int $maxAttempts = 5): RateLimiter
+    {
+        return new RateLimiter(BASE_PATH . '/storage/ratelimit', $maxAttempts, 900);
     }
 
     public static function login(array $user): void
@@ -100,7 +137,6 @@ final class Auth
             return false;
         }
         self::login($user);
-        self::rememberMe((int) $user['id']);   // rotate: a copied old cookie stops working
         return true;
     }
 

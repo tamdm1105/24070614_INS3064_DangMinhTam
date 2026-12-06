@@ -2,7 +2,7 @@
 /*
  * Name:       Dang Minh Tam
  * Student ID: 24070614
- * Assignment: Homework 12-13 - Product Management System + Cookies and Sessions (auth)
+ * Assignment: Homework 12-14 - Product Management System + auth + security hardening
  * Date:       2026-12-06
  *
  * Front controller: the single entry point. Boots the app, registers the autoloader and the
@@ -17,6 +17,7 @@ use App\Controllers\ProductController;
 use App\Controllers\UserController;
 use App\Core\Auth;
 use App\Core\Router;
+use App\Core\Security;
 
 error_reporting(E_ALL);
 ini_set('display_errors', '0');      // never show raw PHP/SQL errors to users
@@ -31,6 +32,7 @@ session_set_cookie_params([
     'httponly' => true,
     'samesite' => 'Lax',
 ]);
+session_name('product_app_session');   // separate from other apps on the same localhost (e.g. contact_manager)
 session_start();
 
 define('BASE_PATH', dirname(__DIR__));
@@ -47,7 +49,9 @@ spl_autoload_register(static function (string $class): void {
         require $file;
     }
 });
-require BASE_PATH . '/app/core/helpers.php';   // plain functions (e(), url(), money(), flash, csrf)
+require BASE_PATH . '/app/core/helpers.php';   // plain functions (e(), url(), money(), flash, csrf_field)
+
+Security::sendHeaders();   // on every response: nosniff, DENY framing, CSP, referrer policy, XSS filter
 
 // Last resort for unexpected errors (e.g. database down): log it, show a friendly page.
 set_exception_handler(static function (Throwable $e): void {

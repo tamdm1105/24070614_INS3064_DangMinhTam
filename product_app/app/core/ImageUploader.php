@@ -7,7 +7,9 @@ use finfo;
 
 /**
  * Validates and stores one uploaded product image.
- * Rules: JPEG/PNG/GIF only, checked by BOTH extension and real MIME type (finfo, not the browser's claim), max 2 MB.
+ * Rules: JPEG/PNG/GIF only, checked by extension allowlist, real MIME type (finfo, not the browser's $_FILES['type'])
+ * and getimagesize() (the file must decode as an image), max 2 MB, stored under a random name.
+ * public/uploads/.htaccess additionally forbids running any script from the upload folder.
  */
 final class ImageUploader
 {
@@ -42,6 +44,10 @@ final class ImageUploader
         $mime = (new finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']);
         if (!isset(self::TYPES[$extension]) || self::TYPES[$extension] !== $mime) {
             return [null, 'Only JPEG, PNG or GIF images are allowed.'];
+        }
+        $info = @getimagesize($file['tmp_name']);   // @: a broken file is reported below, not as a PHP warning
+        if ($info === false || $info['mime'] !== $mime || $info[0] < 1 || $info[1] < 1) {
+            return [null, 'The file is not a valid image.'];
         }
 
         // Never trust the client's file name: store under a random one.
