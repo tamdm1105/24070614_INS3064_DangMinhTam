@@ -7,12 +7,9 @@ use App\Core\Auth;
 use App\Core\Controller;
 use App\Models\UserModel;
 
-/** Login (with "remember me"), registration and logout. */
+/** Login (with "remember me"), registration and logout. CSRF is checked by the Router; login/register are rate-limited. */
 final class AuthController extends Controller
 {
-    /** Hash of a random password, verified when the login name is unknown so both cases take the same time. */
-    private const DUMMY_HASH = '$2y$10$ktf..R3MN.QGaOjmOsjrbOfaRDCu6yTz33NO0pw1rZuOIRbj9lXYu';
-
     private UserModel $users;
 
     public function __construct()
@@ -29,18 +26,13 @@ final class AuthController extends Controller
     /** POST /login : username or email + password; optional remember me. */
     public function login(): void
     {
-        $this->requireCsrf();
         $login    = trim((string) filter_input(INPUT_POST, 'login', FILTER_UNSAFE_RAW));
         $password = (string) filter_input(INPUT_POST, 'password', FILTER_UNSAFE_RAW);
         $remember = filter_input(INPUT_POST, 'remember', FILTER_UNSAFE_RAW) !== null;
 
-        $user = $login !== '' ? $this->users->findByLogin($login) : null;
-        $valid = password_verify($password, $user['password'] ?? self::DUMMY_HASH) && $user !== null;
-        if (!$valid) {
-            $this->view('auth/login', [
-                'pageTitle' => 'Log in', 'login' => $login, 'remember' => $remember,
-                'error' => 'Invalid username/email or password.',   // never say which part was wrong
-            ]);
+        [$user, $error] = Auth::attempt($login, $password);   // rate-limited: 5 failures / 15 min per IP
+        if ($user === null) {
+            $this->view('auth/login', ['pageTitle' => 'Log in', 'login' => $login, 'remember' => $remember, 'error' => $error]);
             return;
         }
         if (password_needs_rehash($user['password'], PASSWORD_DEFAULT)) {
@@ -63,7 +55,12 @@ final class AuthController extends Controller
     /** POST /register : validate, hash the password, then send the user to the login page. */
     public function register(): void
     {
-        $this->requireCsrf();
+        $limiter = Auth::limiter(10);   // at most 10 registration attempts per IP per 15 minutes
+        $key = 'register|' . ($_SERVER['REMOTE_ADDR'] ?? 'unknown');
+        if (!$limiter->attempt($key)) {
+            flash('error', 'Too many registration attempts. Please try again in ' . $limiter->minutesLeft($key) . ' minutes.');
+            $this->redirect('/register');
+        }
         [$values, $errors] = $this->users->validateRegistration($_POST);
         if ($errors) {
             $this->view('auth/register', ['pageTitle' => 'Register', 'values' => $values, 'errors' => $errors]);
@@ -77,7 +74,6 @@ final class AuthController extends Controller
     /** POST /logout (a form with CSRF token, so other sites cannot log the user out). */
     public function logout(): void
     {
-        $this->requireCsrf();
         Auth::logout();
         flash('success', 'You have been logged out.');
         $this->redirect('/login');

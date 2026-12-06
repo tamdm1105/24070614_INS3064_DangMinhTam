@@ -36,6 +36,6 @@ $navClass = static fn(string $prefix): string => str_starts_with($current, $pref
 <?php endif; ?>
 <?= $content ?>
 </main>
-<footer class="footer">INS3064 · Homework 13 · Dang Minh Tam (24070614)</footer>
+<footer class="footer">INS3064 · Homework 14 · Dang Minh Tam (24070614)</footer>
 </body>
 </html>

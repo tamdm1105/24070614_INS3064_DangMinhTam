@@ -54,7 +54,7 @@ class Stack:
                      "-e", f"DB_HOST={self.db}", "-v", f"{source}:/var/www/html/INS3064/{self.app_name}{mode}", IMAGE)
         assert run.returncode == 0, run.stderr
         docker("exec", self.web, "sh", "-c",
-               "sed -i 's/AllowOverride None/AllowOverride All/' /etc/apache2/apache2.conf && "
+               "sed -i 's/AllowOverride None/AllowOverride All/' /etc/apache2/apache2.conf && a2enmod -q headers && "
                "printf 'log_errors=On\\nerror_log=/tmp/php-errors.log\\n' > /usr/local/etc/php/conf.d/zz-test.ini && "
                "apache2ctl graceful")
         for _ in range(120):  # wait for the real server (the init phase runs a temporary one on port 0)

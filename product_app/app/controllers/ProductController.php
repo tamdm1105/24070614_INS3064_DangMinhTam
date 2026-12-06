@@ -53,7 +53,6 @@ final class ProductController extends Controller
     /** POST /products/store */
     public function store(): void
     {
-        $this->requireCsrf();
         [$values, $errors] = $this->products->validate($_POST, $this->categories->options());
         if (!$errors) {
             [$image, $imageError] = $this->uploader->store($_FILES['image'] ?? null);
@@ -79,7 +78,6 @@ final class ProductController extends Controller
     /** POST /products/update : the new image (optional) replaces the old one. */
     public function update(): void
     {
-        $this->requireCsrf();
         $id = $this->inputId(INPUT_POST);
         $product = $id !== null ? $this->products->find($id) : null;
         if ($product === null) {
@@ -106,7 +104,6 @@ final class ProductController extends Controller
     public function delete(): void
     {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $this->requireCsrf();
             $id = $this->inputId(INPUT_POST);
             $product = $id !== null ? $this->products->find($id) : null;
             if ($product !== null && $this->products->delete($id)) {
