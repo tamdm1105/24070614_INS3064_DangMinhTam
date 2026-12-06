@@ -32,20 +32,10 @@ function take_flash(): ?array
     return $flash;
 }
 
-function csrf_token(): string
-{
-    return $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
-}
-
+/** Hidden CSRF field for forms (see App\Core\Csrf). */
 function csrf_field(): string
 {
-    return '<input type="hidden" name="csrf" value="' . e(csrf_token()) . '">';
-}
-
-function csrf_valid(): bool
-{
-    $sent = filter_input(INPUT_POST, 'csrf', FILTER_UNSAFE_RAW);
-    return is_string($sent) && hash_equals(csrf_token(), $sent);
+    return \App\Core\Csrf::field();
 }
 
 /** Formats a price in Vietnamese đồng, e.g. 15990000 => "15.990.000 ₫" (decimals only when present). */

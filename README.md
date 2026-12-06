@@ -4,6 +4,12 @@ Student: Dang Minh Tam · ID: 24070614
 
 A MySQL database for a university course registration system: 6 tables, constraints and realistic sample data (Vietnamese names).
 
+## Homework 14: Security Methods (Product Management hardening)
+
+`product_app/` security audit: `App\Core\Csrf` (per-session token, hidden `csrf_token` in every form, validated centrally by the Router on every POST → 403), `App\Core\Security` (the five required headers on every response), `App\Core\RateLimiter` (5 failed logins per IP per 15 min, file storage in `storage/ratelimit/`, reset on success; used by `Auth::attempt()`), fully static prepared SQL, upload hardening (`getimagesize()` + `public/uploads/.htaccess`), and [`product_app/SECURITY_CHECKLIST.md`](product_app/SECURITY_CHECKLIST.md) documenting every measure with file references.
+
+Submission: GitHub (branch `hw14`) + class Google Sheet, video link in `product_app/README.md`. Tests: `python3 tests/test-product-app-security.py` (12) + the auth (14) and product (14) suites.
+
 ## Homework 13: Cookies and Sessions (Product Management + auth)
 
 `product_app/` gains accounts: `users` table (exact sheet schema), register / login (username or email) / logout, `password_hash()` + `password_verify()`, `session_regenerate_id(true)` on login, remember-me cookie (`httponly`, `samesite=Lax`, `secure` on HTTPS; SHA-256 of the token in `users.remember_token`, rotated on use), protected routes (Router access flags), profile with email update, change password, flash messages. Demo account: `demo` / `Demo@12345`. Classes: `Auth` (`login`, `logout`, `check`, `user`, `rememberMe`, `validateRememberMe`), `AuthController`, `UserController`, `UserModel`.

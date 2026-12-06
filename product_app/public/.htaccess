@@ -1,0 +1,18 @@
+# Defence in depth for XAMPP, where php.ini has display_errors = On: PHP startup warnings
+# (e.g. a POST larger than post_max_size) are raised before index.php runs, so turn display off here too.
+<IfModule php_module>
+    php_flag display_errors off
+    php_flag display_startup_errors off
+</IfModule>
+
+# Static files (CSS, uploaded images) are served by Apache directly, not through index.php,
+# so give them the same security headers that App\Core\Security sends for every PHP page.
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js|png|jpe?g|gif|ico|svg)$">
+        Header set X-Content-Type-Options "nosniff"
+        Header set X-Frame-Options "DENY"
+        Header set X-XSS-Protection "1; mode=block"
+        Header set Referrer-Policy "strict-origin-when-cross-origin"
+        Header set Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; script-src 'self' https://cdn.jsdelivr.net"
+    </FilesMatch>
+</IfModule>
