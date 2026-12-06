@@ -4,6 +4,12 @@ Student: Dang Minh Tam · ID: 24070614
 
 A MySQL database for a university course registration system: 6 tables, constraints and realistic sample data (Vietnamese names).
 
+## Homework 13: Cookies and Sessions (Product Management + auth)
+
+`product_app/` gains accounts: `users` table (exact sheet schema), register / login (username or email) / logout, `password_hash()` + `password_verify()`, `session_regenerate_id(true)` on login, remember-me cookie (`httponly`, `samesite=Lax`, `secure` on HTTPS; SHA-256 of the token in `users.remember_token`, rotated on use), protected routes (Router access flags), profile with email update, change password, flash messages. Demo account: `demo` / `Demo@12345`. Classes: `Auth` (`login`, `logout`, `check`, `user`, `rememberMe`, `validateRememberMe`), `AuthController`, `UserController`, `UserModel`.
+
+Submission: GitHub (branch `hw13`) + class Google Sheet, video link in `product_app/README.md`. Tests: `python3 tests/test-product-app-auth.py` (14) + `python3 tests/test-product-app.py` (14, now logged in).
+
 ## Homework 12: Web Application Development (Product Management)
 
 `product_app/` reuses the Homework 11 MVC core (front controller, autoloader, Router, Database singleton, base Controller/Model/View) for categories and products: full CRUD, category dropdown, `ON DELETE SET NULL` when a category is removed, image upload (JPEG/PNG/GIF ≤ 2 MB, extension + `finfo` MIME check, random file names, old images cleaned up), 10-per-page pagination, name search + category filter (combinable, preserved across pages), flash messages with POST-Redirect-GET, responsive card grid. `sql/schema.sql` seeds 5 categories and 24 products. Details: `product_app/README.md` (also where the demo video link goes).

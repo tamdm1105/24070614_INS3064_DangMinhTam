@@ -1,10 +1,11 @@
 -- ============================================================
 -- Name:       Dang Minh Tam
 -- Student ID: 24070614
--- Assignment: Homework 12 - Web Application Development (Product Management)
+-- Assignment: Homework 12/13 - Product Management + Cookies and Sessions (auth)
 -- Date:       2026-12-06
 --
--- Creates product_app with categories, products and sample data.
+-- Creates product_app with users, categories, products and sample data.
+-- Demo login: username `demo` (or demo@example.com), password `Demo@12345`.
 -- Safe to re-run: drops and recreates the tables (existing rows are reset).
 -- ============================================================
 
@@ -17,6 +18,17 @@ USE product_app;
 
 DROP TABLE IF EXISTS products;
 DROP TABLE IF EXISTS categories;
+DROP TABLE IF EXISTS users;
+
+-- Homework 13: accounts. password = password_hash() output; remember_token = SHA-256 of the remember-me cookie token.
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    remember_token VARCHAR(255) DEFAULT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
 
 CREATE TABLE categories (
     id          INT AUTO_INCREMENT PRIMARY KEY,
@@ -40,6 +52,9 @@ CREATE TABLE products (
     FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE SET NULL,
     CHECK (price >= 0)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
+
+INSERT INTO users (username, email, password, created_at) VALUES
+    ('demo', 'demo@example.com', '$2y$10$ktf..R3MN.QGaOjmOsjrbOfaRDCu6yTz33NO0pw1rZuOIRbj9lXYu', '2026-12-01 08:00:00');
 
 INSERT INTO categories (id, name, description) VALUES
     (1, 'Laptops',     'Máy tính xách tay cho học tập và làm việc.'),
