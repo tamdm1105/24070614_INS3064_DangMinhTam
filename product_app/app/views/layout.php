@@ -16,8 +16,18 @@ $navClass = static fn(string $prefix): string => str_starts_with($current, $pref
 <header class="topbar">
     <a href="<?= e(url('/products')) ?>" class="brand">Product Manager</a>
     <nav class="nav">
-        <a href="<?= e(url('/products')) ?>"<?= $current === '/' ? ' class="active"' : $navClass('/products') ?>>Products</a>
-        <a href="<?= e(url('/categories')) ?>"<?= $navClass('/categories') ?>>Categories</a>
+        <?php if (\App\Core\Auth::check()): ?>
+            <a href="<?= e(url('/products')) ?>"<?= $current === '/' ? ' class="active"' : $navClass('/products') ?>>Products</a>
+            <a href="<?= e(url('/categories')) ?>"<?= $navClass('/categories') ?>>Categories</a>
+            <a href="<?= e(url('/profile')) ?>"<?= $navClass('/profile') . $navClass('/password') ?>>👤 <?= e($_SESSION['username']) ?></a>
+            <form method="post" action="<?= e(url('/logout')) ?>">
+                <?= csrf_field() ?>
+                <button type="submit" class="link">Log out</button>
+            </form>
+        <?php else: ?>
+            <a href="<?= e(url('/login')) ?>"<?= $navClass('/login') ?>>Log in</a>
+            <a href="<?= e(url('/register')) ?>"<?= $navClass('/register') ?>>Register</a>
+        <?php endif; ?>
     </nav>
 </header>
 <main class="container">
@@ -26,6 +36,6 @@ $navClass = static fn(string $prefix): string => str_starts_with($current, $pref
 <?php endif; ?>
 <?= $content ?>
 </main>
-<footer class="footer">INS3064 · Homework 12 · Dang Minh Tam (24070614)</footer>
+<footer class="footer">INS3064 · Homework 13 · Dang Minh Tam (24070614)</footer>
 </body>
 </html>

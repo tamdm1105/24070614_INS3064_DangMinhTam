@@ -1,6 +1,7 @@
 """Homework 12 acceptance tests: product_app/ (categories, products, image upload, pagination, search/filter).
 
-Runs a writable copy of the app on real MySQL 8.4 + PHP 8.3/Apache and drives it over HTTP.
+Runs a writable copy of the app on real MySQL 8.4 + PHP 8.3/Apache and drives it over HTTP,
+logged in as the demo account (product/category pages require login since Homework 13).
 """
 import os
 import pathlib
@@ -49,6 +50,8 @@ class ProductAppTests(unittest.TestCase):
         for name in self.uploads():  # files from earlier tests
             (pathlib.Path(STACK.served_dir) / "public/uploads" / name).unlink()
         self.client = STACK.client()
+        login_form = self.get(route("/login"))[1]
+        self.client.post(route("/login"), {"csrf": CSRF.search(login_form).group(1), "login": "demo", "password": "Demo@12345"})
 
     # ---- helpers ----
     def get(self, page):

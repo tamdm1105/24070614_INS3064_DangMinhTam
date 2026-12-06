@@ -4,22 +4,28 @@ declare(strict_types=1);
 namespace App\Core;
 
 /**
- * Maps "METHOD /path" to [Controller class, action]. The path comes from ?route=
- * (e.g. index.php?route=/edit&id=3), so it works on XAMPP without mod_rewrite.
+ * Maps "METHOD /path" to [Controller class, action, access]. The path comes from ?route=
+ * (e.g. index.php?route=/products/edit&id=3), so it works on XAMPP without mod_rewrite.
+ *
+ * Access: AUTH routes need a logged-in user (others are sent to /login), GUEST routes (login, register)
+ * are only for visitors (logged-in users are sent to /products).
  */
 final class Router
 {
-    /** @var array<string, array<string, array{0: class-string, 1: string}>> */
+    public const AUTH = 'auth';
+    public const GUEST = 'guest';
+
+    /** @var array<string, array<string, array{0: class-string, 1: string, 2: string}>> */
     private array $routes = ['GET' => [], 'POST' => []];
 
-    public function get(string $path, string $controller, string $action): void
+    public function get(string $path, string $controller, string $action, string $access = self::AUTH): void
     {
-        $this->routes['GET'][$path] = [$controller, $action];
+        $this->routes['GET'][$path] = [$controller, $action, $access];
     }
 
-    public function post(string $path, string $controller, string $action): void
+    public function post(string $path, string $controller, string $action, string $access = self::AUTH): void
     {
-        $this->routes['POST'][$path] = [$controller, $action];
+        $this->routes['POST'][$path] = [$controller, $action, $access];
     }
 
     /** The requested route, normalised to "/" or "/edit" style. */
@@ -42,7 +48,20 @@ final class Router
             ]);
             return;
         }
-        [$controller, $action] = $handler;
+        [$controller, $action, $access] = $handler;
+        if ($access === self::AUTH && !Auth::check()) {
+            flash('error', 'Please log in to continue.');
+            self::redirect('/login');
+        }
+        if ($access === self::GUEST && Auth::check()) {
+            self::redirect('/products');
+        }
         (new $controller())->$action();
+    }
+
+    private static function redirect(string $route): never
+    {
+        header('Location: ' . url($route));
+        exit;
     }
 }
