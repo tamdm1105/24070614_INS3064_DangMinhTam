@@ -4,6 +4,12 @@ Student: Dang Minh Tam · ID: 24070614
 
 A MySQL database for a university course registration system: 6 tables, constraints and realistic sample data (Vietnamese names).
 
+## Homework 11: Programming Techniques (Contact Manager, OOP + MVC)
+
+`contact_manager/` is now an MVC app with one entry point: `public/index.php` registers an `spl_autoload_register()` autoloader (`App\Core\*` → `app/core/`, …) and routes `?route=` paths through `App\Core\Router` to `ContactController` (`index`, `create`, `store`, `edit`, `update`, `delete`). `Database` is a singleton (`getInstance()`, `getConnection()`), the abstract `Model` takes its PDO, and `ContactModel` holds every prepared statement plus validation. Views (`app/views/contacts/*`) render inside `layout.php`. `app/` and `config/` are blocked by `.htaccess`; `contact_manager/index.php` forwards to `public/`. Details and the architecture diagram: `contact_manager/README.md` (also where the demo video link goes).
+
+Submission: GitHub (branch `hw11`) + class Google Sheet, video link in `contact_manager/README.md`. Test: `python3 tests/test-contact-manager.py` — 16 tests (all Homework 10 behaviour through the new routes, 404/405, 403 on source folders, OOP/autoload/prepared-statement rules). Shared Docker harness: `tests/php_mysql_stack.py`.
+
 ## Homework 10: PHP with MySQL (Contact Manager)
 
 `contact_manager/` is a CRUD app on PDO (MySQL), every query a prepared statement:
@@ -21,7 +27,7 @@ A MySQL database for a university course registration system: 6 tables, constrai
 
 **XAMPP:** copy `contact_manager/` to `htdocs/INS3064/`, import `setup.sql` in phpMyAdmin, open `http://localhost/INS3064/contact_manager/`. Settings in `config.php` default to `localhost` / `root` / empty password.
 
-`homework10.zip` (LMS upload) contains the `contact_manager/` folder. Test: `python3 tests/test-contact-manager.py` — MySQL 8.4 + PHP 8.3/Apache containers (builds `ins3064-php-pdo:8.3` with `pdo_mysql` on first run); 16 tests for schema, search, sort, add/edit/delete, validation (incl. column length limits), flash, CSRF, escaping, 404s, 403 on partials and zero PHP warnings.
+`homework10.zip` (LMS upload) contains the Homework 10 `contact_manager/` folder. Homework 11 refactored that folder in place, so the original page-per-file code now lives on the `hw10` branch and in this zip; its 16 tests were rewritten for the MVC version.
 
 ## Homework 9: Error Handling and Debugging (Robust Calculator)
 
