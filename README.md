@@ -4,6 +4,12 @@ Student: Dang Minh Tam · ID: 24070614
 
 A MySQL database for a university course registration system: 6 tables, constraints and realistic sample data (Vietnamese names).
 
+## Homework 15: jQuery and AJAX (Product Management)
+
+`product_app/` gets a JSON API (`app/controllers/ApiController.php`: `GET/POST /api/products`, `DELETE /api/products/{id}`, `GET /api/categories`, consistent `{success, data, message}` / `{success: false, errors, message}` with proper status codes) and `public/js/app.js` (jQuery): list loaded via AJAX, live search with 300 ms debounce combined with the category filter, add product in a modal with `FormData` upload, delete with confirm + fade-out, loading spinner, notifications and error handling with Retry. CSRF token sent as `X-CSRF-Token` on every AJAX request; the PHP pages keep working without JavaScript.
+
+Submission: GitHub (branch `hw15`) + class Google Sheet, video link ("Homework 15 demo") in `product_app/README.md`. Tests: `python3 tests/test-product-app-ajax.py` (API + headless-Chrome UI tests).
+
 ## Homework 14: Security Methods (Product Management hardening)
 
 `product_app/` security audit: `App\Core\Csrf` (per-session token, hidden `csrf_token` in every form, validated centrally by the Router on every POST → 403), `App\Core\Security` (the five required headers on every response), `App\Core\RateLimiter` (5 failed logins per IP per 15 min, file storage in `storage/ratelimit/`, reset on success; used by `Auth::attempt()`), fully static prepared SQL, upload hardening (`getimagesize()` + `public/uploads/.htaccess`), and [`product_app/SECURITY_CHECKLIST.md`](product_app/SECURITY_CHECKLIST.md) documenting every measure with file references.
