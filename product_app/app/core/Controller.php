@@ -22,7 +22,7 @@ abstract class Controller
     {
         if (!csrf_valid()) {
             flash('error', 'Your form expired. Please try again.');
-            $this->redirect();
+            $this->redirect(Auth::check() ? '/' : '/login');
         }
     }
 

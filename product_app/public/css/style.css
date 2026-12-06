@@ -84,3 +84,8 @@ input, select, textarea { font: inherit; padding: 9px 10px; border: 1px solid #c
     .product-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
     .filters .btn { flex: 1; text-align: center; }
 }
+
+/* Auth pages */
+.auth-box { max-width: 440px; margin: 0 auto; }
+.auth-box .form { max-width: none; }
+h2 { font-size: 1.2rem; margin: 24px 0 12px; }
