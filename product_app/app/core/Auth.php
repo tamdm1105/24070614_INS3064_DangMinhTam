@@ -160,7 +160,8 @@ final class Auth
 
     private static function endSession(): void
     {
-        $_SESSION = [];
+        $csrf = $_SESSION['csrf_token'] ?? null;   // same browser: open pages keep a valid token (AJAX then gets 401, not 403)
+        $_SESSION = $csrf === null ? [] : ['csrf_token' => $csrf];
         self::$user = null;
         session_regenerate_id(true);   // throw away the old id together with its data
     }

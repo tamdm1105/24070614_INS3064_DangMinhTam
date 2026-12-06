@@ -13,6 +13,6 @@
         Header set X-Frame-Options "DENY"
         Header set X-XSS-Protection "1; mode=block"
         Header set Referrer-Policy "strict-origin-when-cross-origin"
-        Header set Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; script-src 'self' https://cdn.jsdelivr.net"
+        Header set Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; script-src 'self' https://cdn.jsdelivr.net https://code.jquery.com"
     </FilesMatch>
 </IfModule>

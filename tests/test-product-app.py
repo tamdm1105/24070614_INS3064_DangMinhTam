@@ -70,7 +70,7 @@ class ProductAppTests(unittest.TestCase):
 
     @staticmethod
     def names(html):
-        return re.findall(r'<h2 class="product-name"><a [^>]+>(.*?)</a>', html)
+        return re.findall(r'<td class="product-name"><a [^>]+>(.*?)</a>', html)
 
     @staticmethod
     def product(**overrides):

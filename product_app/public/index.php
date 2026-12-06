@@ -2,7 +2,7 @@
 /*
  * Name:       Dang Minh Tam
  * Student ID: 24070614
- * Assignment: Homework 12-14 - Product Management System + auth + security hardening
+ * Assignment: Homework 12-15 - Product Management System + auth + security hardening + jQuery/AJAX
  * Date:       2026-12-06
  *
  * Front controller: the single entry point. Boots the app, registers the autoloader and the
@@ -11,6 +11,7 @@
  */
 declare(strict_types=1);
 
+use App\Controllers\ApiController;
 use App\Controllers\AuthController;
 use App\Controllers\CategoryController;
 use App\Controllers\ProductController;
@@ -56,6 +57,10 @@ Security::sendHeaders();   // on every response: nosniff, DENY framing, CSP, ref
 // Last resort for unexpected errors (e.g. database down): log it, show a friendly page.
 set_exception_handler(static function (Throwable $e): void {
     error_log('Unhandled ' . get_class($e) . ': ' . $e->getMessage());
+    if (Router::isApi(Router::currentPath())) {
+        json_response(500, ['success' => false, 'errors' => (object) [], 'message' => 'Something went wrong. Please try again.']);
+        return;
+    }
     http_response_code(500);
     echo 'Something went wrong. Please make sure sql/schema.sql was imported and config/database.php is correct.';
 });
@@ -93,5 +98,11 @@ $router->get('/categories/edit', CategoryController::class, 'edit');
 $router->post('/categories/update', CategoryController::class, 'update');
 $router->get('/categories/delete', CategoryController::class, 'delete');
 $router->post('/categories/delete', CategoryController::class, 'delete');
+
+// JSON API used by public/js/app.js (Homework 15). Login required; POST/DELETE need the CSRF token.
+$router->get('/api/products', ApiController::class, 'products');          // ?search=&category_id=&page=
+$router->post('/api/products', ApiController::class, 'store');            // multipart form (image upload)
+$router->delete('/api/products/{id}', ApiController::class, 'destroy');
+$router->get('/api/categories', ApiController::class, 'categories');
 
 $router->dispatch($_SERVER['REQUEST_METHOD'], Router::currentPath());
