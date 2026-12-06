@@ -1,4 +1,4 @@
-# Security Checklist — Product Management System (Homework 14)
+# Security Checklist — Product Management System (Homework 14, kept up to date in Homework 15)
 
 Dang Minh Tam · 24070614 · INS3064
 
@@ -8,8 +8,8 @@ Every item below points to the code that implements it. Each one is also checked
 
 - [x] One random token per session: `bin2hex(random_bytes(32))` in `$_SESSION['csrf_token']`. See `app/core/Csrf.php` (`Csrf::token()`).
 - [x] The token is embedded in **all** forms as the hidden field `csrf_token` (`csrf_field()` calls `Csrf::field()`). That covers login, register, logout, create/edit/delete product, create/edit/delete category, profile email update and change password.
-- [x] It is validated on **every POST** in one place, before any controller runs. `Router::dispatch()` compares the tokens with `hash_equals()` and answers a missing or wrong token with **403 Forbidden**.
-- [x] JavaScript can send the same token in the `X-CSRF-Token` header instead (`Csrf::fromRequest()`).
+- [x] It is validated on **every POST and DELETE** (the AJAX API too) in one place, before any controller runs. `Router::dispatch()` compares the tokens with `hash_equals()` and answers a missing or wrong token with **403 Forbidden**.
+- [x] JavaScript sends the same token in the `X-CSRF-Token` header (`Csrf::fromRequest()`): `public/js/app.js` reads it from `<meta name="csrf-token">` and sets it for every request with `$.ajaxSetup`.
 - [x] Logout is POST-only with the token, so another site cannot log a user out.
 
 ## 2. XSS Prevention
@@ -22,7 +22,8 @@ Every item below points to the code that implements it. Each one is also checked
   - `app/views/auth/login.php`, `register.php`; `app/views/user/profile.php`, `change-password.php`.
   - `app/views/errors/error.php`.
 - [x] Validation error messages and sticky form values are escaped. Passwords are never echoed back.
-- [x] CSP `script-src 'self'` blocks inline and injected scripts as a second line of defence (section 4).
+- [x] CSP `script-src` (no `'unsafe-inline'`) blocks inline and injected scripts as a second line of defence (section 4).
+- [x] AJAX rendering in `public/js/app.js` only uses jQuery `.text()` / attributes for data, never HTML strings; the JSON API encodes `< > & ' "` as `\u` escapes (`json_response()` in `app/core/helpers.php`).
 
 ## 3. SQL Injection Prevention
 
@@ -42,7 +43,7 @@ Every PHP response gets them from `Security::sendHeaders()` (`app/core/Security.
 - [x] `X-Frame-Options: DENY`
 - [x] `X-XSS-Protection: 1; mode=block`
 - [x] `Referrer-Policy: strict-origin-when-cross-origin`
-- [x] `Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; script-src 'self' https://cdn.jsdelivr.net`
+- [x] `Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; script-src 'self' https://cdn.jsdelivr.net https://code.jquery.com` (Homework 15 added `code.jquery.com` for jQuery, loaded with an SRI `integrity` hash)
 - [x] `X-Powered-By` is removed, so the PHP version is not advertised.
 
 ## 5. Rate Limiting

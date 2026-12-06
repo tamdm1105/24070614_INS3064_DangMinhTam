@@ -24,10 +24,10 @@ HEADERS = {
     "X-XSS-Protection": "1; mode=block",
     "Referrer-Policy": "strict-origin-when-cross-origin",
     "Content-Security-Policy": "default-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; "
-                               "script-src 'self' https://cdn.jsdelivr.net",
+                               "script-src 'self' https://cdn.jsdelivr.net https://code.jquery.com",
 }
 POST_ROUTES = ["/login", "/register", "/logout", "/profile/email", "/password", "/products/store", "/products/update",
-               "/products/delete", "/categories/store", "/categories/update", "/categories/delete"]
+               "/products/delete", "/categories/store", "/categories/update", "/categories/delete", "/api/products"]
 XSS = '"><script>alert(1)</script>'
 
 
@@ -71,9 +71,15 @@ class SecurityTests(unittest.TestCase):
             for fields in ({"id": "1", "name": "x", "price": "1"}, {"csrf_token": "0" * 64, "id": "1", "name": "x", "price": "1"}):
                 status, _, body, _ = client.post(route(path), fields)
                 self.assertEqual(status, 403, (path, fields.get("csrf_token")))
-                self.assertIn("403 Forbidden", body)
+                self.assertIn("security token (CSRF) is missing or invalid", body)  # HTML page or JSON (/api/)
         self.assertEqual(STACK.sql("SELECT (SELECT COUNT(*) FROM products), (SELECT COUNT(*) FROM categories)"), "24\t5")
         self.assertIn("Log out", client.get(route("/products"))[2])  # logout without token did nothing
+        for token in (None, "0" * 64):  # AJAX DELETE is protected the same way
+            headers = {"X-CSRF-Token": token} if token else {}
+            status, _, body, _ = client.request(route("/api/products/1"), None, headers, "DELETE")
+            self.assertEqual(status, 403)
+            self.assertEqual(json.loads(body)["success"], False)
+        self.assertEqual(STACK.sql("SELECT COUNT(*) FROM products WHERE id=1"), "1")
 
     def test_all_forms_carry_the_token_and_header_token_is_accepted(self):
         client = self.logged_in_client()
@@ -109,7 +115,7 @@ class SecurityTests(unittest.TestCase):
     def test_views_never_echo_unescaped_values(self):
         allowed = re.compile(r"^(e\(|nl2br\(e\(|\(int\) |csrf_field\(\)|\$content$|\$fieldError\(|\$invalid\(|\$i$|\$result\['(page|pages|total)'\]$"
                              r"|count\(|\$errors \?|\$product && |\$remember \?|\$error \?|\$o === |\$categoryId ===|\$values\[|\(string\) \$values|\$flash\['type'\]"
-                             r"|\$current === |\$navClass\(|\$q !== |\$i === )")
+                             r"|\$current === |\$navClass\(|\$q !== |\$i === |\$filters \? )")
         for view in (APP_DIR / "app/views").rglob("*.php"):
             for expr in re.findall(r"<\?=\s*(.*?)\s*\?>", view.read_text(), re.S):
                 self.assertRegex(expr, allowed, f"{view.relative_to(APP_DIR)}: <?= {expr} ?>")
