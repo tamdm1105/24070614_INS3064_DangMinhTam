@@ -11,6 +11,17 @@ function e(string|int|float|null $value): string
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 }
 
+/**
+ * Sends a JSON response (Homework 15 API): status code, Content-Type header and the encoded body.
+ * JSON_HEX_* turns < > & ' " into \u escapes, so the JSON is also safe if a browser ever renders it as HTML.
+ */
+function json_response(int $status, array $body): void
+{
+    http_response_code($status);
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode($body, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_THROW_ON_ERROR);
+}
+
 /** Builds a link through the front controller, e.g. url('/edit', ['id' => 3]) => index.php?route=/edit&id=3 */
 function url(string $route = '/', array $params = []): string
 {

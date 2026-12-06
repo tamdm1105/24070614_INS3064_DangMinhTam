@@ -12,7 +12,7 @@ final class Security
         'X-XSS-Protection'        => '1; mode=block',                   // legacy browsers' XSS filter
         'Referrer-Policy'         => 'strict-origin-when-cross-origin', // don't leak full URLs to other sites
         'Content-Security-Policy' => "default-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; "
-                                   . "script-src 'self' https://cdn.jsdelivr.net",   // no inline/3rd-party scripts
+                                   . "script-src 'self' https://cdn.jsdelivr.net https://code.jquery.com",   // no inline scripts; jQuery CDN
     ];
 
     public static function sendHeaders(): void
