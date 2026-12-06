@@ -4,6 +4,12 @@ Student: Dang Minh Tam · ID: 24070614
 
 A MySQL database for a university course registration system: 6 tables, constraints and realistic sample data (Vietnamese names).
 
+## Homework 12: Web Application Development (Product Management)
+
+`product_app/` reuses the Homework 11 MVC core (front controller, autoloader, Router, Database singleton, base Controller/Model/View) for categories and products: full CRUD, category dropdown, `ON DELETE SET NULL` when a category is removed, image upload (JPEG/PNG/GIF ≤ 2 MB, extension + `finfo` MIME check, random file names, old images cleaned up), 10-per-page pagination, name search + category filter (combinable, preserved across pages), flash messages with POST-Redirect-GET, responsive card grid. `sql/schema.sql` seeds 5 categories and 24 products. Details: `product_app/README.md` (also where the demo video link goes).
+
+Submission: GitHub (branch `hw12`) + class Google Sheet. Test: `python3 tests/test-product-app.py` — 14 tests.
+
 ## Homework 11: Programming Techniques (Contact Manager, OOP + MVC)
 
 `contact_manager/` is now an MVC app with one entry point: `public/index.php` registers an `spl_autoload_register()` autoloader (`App\Core\*` → `app/core/`, …) and routes `?route=` paths through `App\Core\Router` to `ContactController` (`index`, `create`, `store`, `edit`, `update`, `delete`). `Database` is a singleton (`getInstance()`, `getConnection()`), the abstract `Model` takes its PDO, and `ContactModel` holds every prepared statement plus validation. Views (`app/views/contacts/*`) render inside `layout.php`. `app/` and `config/` are blocked by `.htaccess`; `contact_manager/index.php` forwards to `public/`. Details and the architecture diagram: `contact_manager/README.md` (also where the demo video link goes).

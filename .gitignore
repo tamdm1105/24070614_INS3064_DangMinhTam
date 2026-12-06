@@ -1,0 +1,4 @@
+__pycache__/
+# uploaded product images (the folder itself is kept via .gitkeep)
+product_app/public/uploads/*
+!product_app/public/uploads/.gitkeep
