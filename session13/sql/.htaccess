@@ -1,0 +1,2 @@
+# Source code and settings are never served directly; only public/ is.
+Require all denied
