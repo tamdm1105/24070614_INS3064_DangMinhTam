@@ -1,4 +1,4 @@
-"""Homework 12 acceptance tests: product_app/ (categories, products, image upload, pagination, search/filter).
+"""Homework 12 acceptance tests: session15/ (categories, products, image upload, pagination, search/filter).
 
 Runs a writable copy of the app on real MySQL 8.4 + PHP 8.3/Apache and drives it over HTTP,
 logged in as the demo account (product/category pages require login since Homework 13).
@@ -15,7 +15,7 @@ import zlib
 sys.path.insert(0, os.path.dirname(__file__))
 from php_mysql_stack import Stack  # noqa: E402
 
-APP_DIR = pathlib.Path(__file__).resolve().parent.parent / "product_app"
+APP_DIR = pathlib.Path(__file__).resolve().parent.parent / "session15"
 STACK = Stack("hw12", APP_DIR, 18120, "product_app", copy=True)
 CSRF = re.compile(r'name="csrf_token" value="([0-9a-f]{64})"')
 
@@ -209,7 +209,7 @@ class ProductAppTests(unittest.TestCase):
         for page in ["app/core/Database.php", "config/database.php", "sql/schema.sql"]:
             self.assertEqual(self.get(page)[0], 403, page)
         _, url, _, _ = self.client.get("")
-        self.assertTrue(url.endswith("/product_app/public/"), url)
+        self.assertTrue(url.endswith("/session15/public/"), url)
 
     def test_zz_no_php_warnings(self):
         self.assertEqual(STACK.php_errors(), "")

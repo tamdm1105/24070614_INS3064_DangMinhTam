@@ -1,4 +1,4 @@
-"""Homework 15 acceptance tests: jQuery + AJAX for product_app/.
+"""Homework 15 acceptance tests: jQuery + AJAX for session15/.
 
 1. ApiTests drive the JSON API over HTTP (format, status codes, Content-Type, CSRF, auth, search/filter, upload, delete).
 2. BrowserTests run the real page in headless Chrome (Playwright) and check what the user sees: list loaded via
@@ -19,7 +19,7 @@ import zlib
 sys.path.insert(0, os.path.dirname(__file__))
 from php_mysql_stack import Stack  # noqa: E402
 
-APP_DIR = pathlib.Path(__file__).resolve().parent.parent / "product_app"
+APP_DIR = pathlib.Path(__file__).resolve().parent.parent / "session15"
 STACK = Stack("hw15", APP_DIR, 18150, "product_app", copy=True)
 CSRF = re.compile(r'name="csrf_token" value="([0-9a-f]{64})"')
 def _png(width=2, height=2):

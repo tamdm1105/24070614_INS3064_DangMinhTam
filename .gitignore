@@ -1,7 +1,7 @@
 __pycache__/
-# uploaded product images (the folder itself is kept via .gitkeep)
-product_app/public/uploads/*
-!product_app/public/uploads/.gitkeep
-!product_app/public/uploads/.htaccess
+# uploaded product images (Homework 12-15) (the folder itself is kept via .gitkeep)
+session1[2-5]/public/uploads/*
+!session1[2-5]/public/uploads/.gitkeep
+!session1[2-5]/public/uploads/.htaccess
 # login rate-limit counters
-product_app/storage/ratelimit/*.json
+session1[2-5]/storage/ratelimit/*.json
