@@ -4,7 +4,7 @@ import unittest
 
 CONTAINER = "ins3064-homework04-mysql-261005"  # fixed name: tests only ever touch this disposable container
 DATABASE = "bookstore_db"
-SQL_FILE = os.path.join(os.path.dirname(__file__), "..", "bookstore_db.sql")
+SQL_FILE = os.path.join(os.path.dirname(__file__), "..", "session06", "bookstore_db.sql")
 TABLES = ("authors", "publishers", "categories", "books", "book_authors", "book_categories",
           "customers", "orders", "order_items", "reviews")
 
