@@ -2,6 +2,10 @@
 
 Student: Dang Minh Tam · ID: 24070614
 
+**Homework 05 demo:** https://youtu.be/AQjmHI6T2pE
+
+[![Watch the Homework 05 demo on YouTube](https://img.youtube.com/vi/AQjmHI6T2pE/hqdefault.jpg)](https://youtu.be/AQjmHI6T2pE)
+
 A MySQL database for a university course registration system: 6 tables, constraints and realistic sample data (Vietnamese names).
 
 ## Homework 5: SQL queries
