@@ -2,6 +2,10 @@
 
 Dang Minh Tam · 24070614 · INS3064 · [all homework](../README.md)
 
+**Homework 06 demo:** https://youtu.be/yZLneDGxf7A
+
+[![Watch the Homework 06 demo on YouTube](https://img.youtube.com/vi/yZLneDGxf7A/hqdefault.jpg)](https://youtu.be/yZLneDGxf7A)
+
 | File | Purpose |
 |---|---|
 | `bookstore_erd.md` | Text ERD: entities, PK/FK, cardinality, 3NF notes. |
