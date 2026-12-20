@@ -2,6 +2,10 @@
 
 Student: Dang Minh Tam · ID: 24070614
 
+**Homework 06 demo:** https://youtu.be/yZLneDGxf7A
+
+[![Watch the Homework 06 demo on YouTube](https://img.youtube.com/vi/yZLneDGxf7A/hqdefault.jpg)](https://youtu.be/yZLneDGxf7A)
+
 A MySQL database for a university course registration system: 6 tables, constraints and realistic sample data (Vietnamese names).
 
 ## Homework 6: Online Bookstore database design
