@@ -2,6 +2,10 @@
 
 Dang Minh Tam · 24070614 · INS3064 · [all homework](../README.md)
 
+**Homework 07 demo:** https://youtu.be/0Kd6Baj0eiI
+
+[![Watch the Homework 07 demo on YouTube](https://img.youtube.com/vi/0Kd6Baj0eiI/hqdefault.jpg)](https://youtu.be/0Kd6Baj0eiI)
+
 `bookstore_queries.sql` holds 10 queries against `bookstore_db` (Homework 6), each with a description and an expected-output block:
 
 | # | Technique | Returns |

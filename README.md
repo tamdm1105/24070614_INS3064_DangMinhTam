@@ -6,22 +6,22 @@ Student: Dang Minh Tam · ID: 24070614
 
 One folder per homework. Open a folder to see its code and a short description.
 
-| HW | Topic | Folder | Main file | Branch |
-|---:|---|---|---|---|
-| 1 | Personal portfolio (PHP basics) | [`session01/`](session01) | [`portfolio.php`](session01/portfolio.php) | `hw1` |
-| 2 | Student grade calculator | [`session02/`](session02) | [`grade_calculator.php`](session02/grade_calculator.php) | `hw2` |
-| 3 | Registration & survey (forms, sessions) | [`session03/`](session03) | [`register.php`](session03/register.php) | `hw3` |
-| 4 | University database | [`session04/`](session04) | [`university_db.sql`](session04/university_db.sql) | `hw4` |
-| 5 | SQL queries on the university database | [`session05/`](session05) | [`university_queries.sql`](session05/university_queries.sql) | `hw5` |
-| 6 | Online bookstore database design | [`session06/`](session06) | [`bookstore_db.sql`](session06/bookstore_db.sql) | `hw6` |
-| 7 | Advanced SQL on the bookstore database | [`session07/`](session07) | [`bookstore_queries.sql`](session07/bookstore_queries.sql) | `hw7` |
-| 9 | Robust calculator (error handling) | [`session09/`](session09) | [`calculator.php`](session09/calculator.php) | `hw9` |
-| 10 | Contact manager (PHP + MySQL CRUD) | [`session10/`](session10) | [`index.php`](session10/index.php) | `hw10` |
-| 11 | Contact manager rebuilt with OOP + MVC | [`session11/`](session11) | [`public/index.php`](session11/public/index.php) | `hw11` |
-| 12 | Product management (MVC, upload, search) | [`session12/`](session12) | [`public/index.php`](session12/public/index.php) | `hw12` |
-| 13 | Product management + login, sessions, cookies | [`session13/`](session13) | [`app/core/Auth.php`](session13/app/core/Auth.php) | `hw13` |
-| 14 | Product management + security | [`session14/`](session14) | [`SECURITY_CHECKLIST.md`](session14/SECURITY_CHECKLIST.md) | `hw14` |
-| 15 | Product management + jQuery / AJAX | [`session15/`](session15) | [`public/js/app.js`](session15/public/js/app.js) | `hw15` |
+| HW | Topic | Folder | Main file | Branch | Demo video |
+|---:|---|---|---|---|---|
+| 1 | Personal portfolio (PHP basics) | [`session01/`](session01) | [`portfolio.php`](session01/portfolio.php) | `hw1` | [Homework 01 demo](https://youtu.be/W3O7eFfkScY) |
+| 2 | Student grade calculator | [`session02/`](session02) | [`grade_calculator.php`](session02/grade_calculator.php) | `hw2` | [Homework 02 demo](https://youtu.be/hU98rmwoDXM) |
+| 3 | Registration & survey (forms, sessions) | [`session03/`](session03) | [`register.php`](session03/register.php) | `hw3` | [Homework 03 demo](https://youtu.be/MGangYrSaMk) |
+| 4 | University database | [`session04/`](session04) | [`university_db.sql`](session04/university_db.sql) | `hw4` | [Homework 04 demo](https://youtu.be/Df1El28h17M) |
+| 5 | SQL queries on the university database | [`session05/`](session05) | [`university_queries.sql`](session05/university_queries.sql) | `hw5` | [Homework 05 demo](https://youtu.be/AQjmHI6T2pE) |
+| 6 | Online bookstore database design | [`session06/`](session06) | [`bookstore_db.sql`](session06/bookstore_db.sql) | `hw6` | [Homework 06 demo](https://youtu.be/yZLneDGxf7A) |
+| 7 | Advanced SQL on the bookstore database | [`session07/`](session07) | [`bookstore_queries.sql`](session07/bookstore_queries.sql) | `hw7` | [Homework 07 demo](https://youtu.be/0Kd6Baj0eiI) |
+| 9 | Robust calculator (error handling) | [`session09/`](session09) | [`calculator.php`](session09/calculator.php) | `hw9` | – |
+| 10 | Contact manager (PHP + MySQL CRUD) | [`session10/`](session10) | [`index.php`](session10/index.php) | `hw10` | – |
+| 11 | Contact manager rebuilt with OOP + MVC | [`session11/`](session11) | [`public/index.php`](session11/public/index.php) | `hw11` | – |
+| 12 | Product management (MVC, upload, search) | [`session12/`](session12) | [`public/index.php`](session12/public/index.php) | `hw12` | – |
+| 13 | Product management + login, sessions, cookies | [`session13/`](session13) | [`app/core/Auth.php`](session13/app/core/Auth.php) | `hw13` | – |
+| 14 | Product management + security | [`session14/`](session14) | [`SECURITY_CHECKLIST.md`](session14/SECURITY_CHECKLIST.md) | `hw14` | – |
+| 15 | Product management + jQuery / AJAX | [`session15/`](session15) | [`public/js/app.js`](session15/public/js/app.js) | `hw15` | – |
 
 There is no Homework 8. Homework 10–11 are two versions of one app (contact manager), and so are Homework 12–15 (product management): each folder holds the complete app as it was after that homework.
 
