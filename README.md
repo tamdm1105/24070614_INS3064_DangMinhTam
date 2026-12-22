@@ -1,8 +1,41 @@
-# INS3064 — Homework (MySQL & PHP)
+# INS3064 — Homework (PHP & MySQL)
 
 Student: Dang Minh Tam · ID: 24070614
 
-A MySQL database for a university course registration system: 6 tables, constraints and realistic sample data (Vietnamese names).
+## Homework list
+
+This repository holds 14 homework assignments: 1–7 and 9–15. There is no Homework 8.
+
+| HW | Topic | Where to look | Branch | First commit | Date | Demo |
+|---:|---|---|---|---|---|---|
+| 1 | Personal portfolio (PHP basics) | [`session01/portfolio.php`](session01/portfolio.php) | [`hw1`](https://github.com/tamdm1105/24070614_INS3064_DangMinhTam/tree/hw1) | [`4b00401`](https://github.com/tamdm1105/24070614_INS3064_DangMinhTam/commit/4b00401) | 06 Dec 2026 | [Video](https://youtu.be/W3O7eFfkScY) |
+| 2 | Student grade calculator | [`session02/grade_calculator.php`](session02/grade_calculator.php) | [`hw2`](https://github.com/tamdm1105/24070614_INS3064_DangMinhTam/tree/hw2) | [`659e1e2`](https://github.com/tamdm1105/24070614_INS3064_DangMinhTam/commit/659e1e2) | 06 Dec 2026 | [Video](https://youtu.be/hU98rmwoDXM) |
+| 3 | Registration & survey (forms, sessions) | [`session03/register.php`](session03/register.php) | [`hw3`](https://github.com/tamdm1105/24070614_INS3064_DangMinhTam/tree/hw3) | [`72c2ff1`](https://github.com/tamdm1105/24070614_INS3064_DangMinhTam/commit/72c2ff1) | 06 Dec 2026 | [Video](https://youtu.be/MGangYrSaMk) |
+| 4 | University database | [`university_db.sql`](university_db.sql) | [`hw4`](https://github.com/tamdm1105/24070614_INS3064_DangMinhTam/tree/hw4) | [`cc099b5`](https://github.com/tamdm1105/24070614_INS3064_DangMinhTam/commit/cc099b5) | 05 Oct 2026 | [Video](https://youtu.be/Df1El28h17M) |
+| 5 | SQL queries on the university database | [`university_queries.sql`](university_queries.sql) | [`hw5`](https://github.com/tamdm1105/24070614_INS3064_DangMinhTam/tree/hw5) | [`a205cb0`](https://github.com/tamdm1105/24070614_INS3064_DangMinhTam/commit/a205cb0) | 11 Oct 2026 | [Video](https://youtu.be/AQjmHI6T2pE) |
+| 6 | Online bookstore database design | [`bookstore_db.sql`](bookstore_db.sql) | [`hw6`](https://github.com/tamdm1105/24070614_INS3064_DangMinhTam/tree/hw6) | [`c0179af`](https://github.com/tamdm1105/24070614_INS3064_DangMinhTam/commit/c0179af) | 18 Oct 2026 | [Video](https://youtu.be/yZLneDGxf7A) |
+| 7 | Advanced SQL on the bookstore database | [`bookstore_queries.sql`](bookstore_queries.sql) | [`hw7`](https://github.com/tamdm1105/24070614_INS3064_DangMinhTam/tree/hw7) | [`0aae108`](https://github.com/tamdm1105/24070614_INS3064_DangMinhTam/commit/0aae108) | 18 Oct 2026 | [Video](https://youtu.be/0Kd6Baj0eiI) |
+| 9 | Robust calculator (error handling) | [`session09/calculator.php`](session09/calculator.php) | [`hw9`](https://github.com/tamdm1105/24070614_INS3064_DangMinhTam/tree/hw9) | [`85bf9cd`](https://github.com/tamdm1105/24070614_INS3064_DangMinhTam/commit/85bf9cd) | 15 Nov 2026 | – |
+| 10 | Contact manager (PHP + MySQL CRUD) | [`contact_manager/` on branch `hw10`](https://github.com/tamdm1105/24070614_INS3064_DangMinhTam/tree/hw10/contact_manager) | [`hw10`](https://github.com/tamdm1105/24070614_INS3064_DangMinhTam/tree/hw10) | [`2d66c3d`](https://github.com/tamdm1105/24070614_INS3064_DangMinhTam/commit/2d66c3d) | 15 Nov 2026 | – |
+| 11 | Contact manager rebuilt with OOP + MVC | [`contact_manager/`](contact_manager) | [`hw11`](https://github.com/tamdm1105/24070614_INS3064_DangMinhTam/tree/hw11) | [`49d9110`](https://github.com/tamdm1105/24070614_INS3064_DangMinhTam/commit/49d9110) | 06 Dec 2026 | – |
+| 12 | Product management (MVC, upload, search) | [`product_app/` on branch `hw12`](https://github.com/tamdm1105/24070614_INS3064_DangMinhTam/tree/hw12/product_app) | [`hw12`](https://github.com/tamdm1105/24070614_INS3064_DangMinhTam/tree/hw12) | [`b3bffe8`](https://github.com/tamdm1105/24070614_INS3064_DangMinhTam/commit/b3bffe8) | 06 Dec 2026 | – |
+| 13 | Product management + login, sessions, cookies | [`product_app/` on branch `hw13`](https://github.com/tamdm1105/24070614_INS3064_DangMinhTam/tree/hw13/product_app) | [`hw13`](https://github.com/tamdm1105/24070614_INS3064_DangMinhTam/tree/hw13) | [`3f43170`](https://github.com/tamdm1105/24070614_INS3064_DangMinhTam/commit/3f43170) | 06 Dec 2026 | – |
+| 14 | Product management + security | [`product_app/` on branch `hw14`](https://github.com/tamdm1105/24070614_INS3064_DangMinhTam/tree/hw14/product_app) | [`hw14`](https://github.com/tamdm1105/24070614_INS3064_DangMinhTam/tree/hw14) | [`855f556`](https://github.com/tamdm1105/24070614_INS3064_DangMinhTam/commit/855f556) | 06 Dec 2026 | – |
+| 15 | Product management + jQuery / AJAX | [`product_app/`](product_app) | [`hw15`](https://github.com/tamdm1105/24070614_INS3064_DangMinhTam/tree/hw15) | [`0b09324`](https://github.com/tamdm1105/24070614_INS3064_DangMinhTam/commit/0b09324) | 06 Dec 2026 | – |
+
+**Homework that share a folder**
+
+- `contact_manager/`: Homework 10 is the first version, Homework 11 rebuilds it with OOP + MVC. `main` shows Homework 11.
+- `product_app/`: Homework 12 → 13 → 14 → 15, each one builds on the previous. `main` shows Homework 15, which includes the features of 12–14.
+- To see an earlier version exactly as it was, use the "Where to look" link: it opens that homework's own branch.
+
+**Other files:** `homeworkNN.zip` are the LMS uploads, `tests/` holds the automated tests, `bookstore_erd.md` is the ERD of Homework 6.
+
+**About the history:** "Date" is the date of the first commit of each homework in this repository, which was created on 05 Oct 2026. On 20 Dec 2026 the files were moved into one folder per homework; on 23 Dec 2026 that move was undone, so the files are back in their original places.
+
+---
+
+# Details of each homework
 
 ## Homework 15: jQuery and AJAX (Product Management)
 
@@ -111,7 +144,7 @@ Sample data: 9 books, 8 authors, 6 publishers, 7 categories (2 sub-genres), 6 cu
 
 `session03/` is a 3-page flow that shares data through `$_SESSION`: `register.php` (full name, email, password + confirm, age, gender) → `survey.php` (favorite language `<select>`, experience radio buttons, `interests[]` checkboxes) → `summary.php` (everything collected, with a "Start Over" button that runs `session_unset()` + `session_destroy()`). Each form POSTs to itself and is validated on the server (required fields, `FILTER_VALIDATE_EMAIL`, password ≥ 6 and matching, age 10–100 via `FILTER_VALIDATE_INT`, only known options, at least one interest); errors appear inline next to each field and the values are kept (never the passwords). On success `header('Location: …')` moves to the next page; later pages redirect back to `register.php` if the earlier step is missing. All output goes through `htmlspecialchars()`. Shared helpers and option lists: `common.php`; styles: `style.css`.
 
-- **Homework 3 demo:** _add the YouTube/Drive link here_
+- **Homework 3 demo:** https://youtu.be/MGangYrSaMk
 - **Run:** XAMPP → `http://localhost/INS3064/session03/register.php`.
 - **Test:** `python3 tests/test-registration-survey.py` (guards, validation, full flow, escaping, Start Over).
 
@@ -119,7 +152,7 @@ Sample data: 9 books, 8 authors, 6 publishers, 7 categories (2 sub-genres), 6 cu
 
 `session02/grade_calculator.php` holds 7 students (associative arrays with an indexed `scores` array) and computes, per student, the average (rounded to 1 decimal), highest, lowest and letter grade (A 90–100 · B 80–89 · C 70–79 · D 60–69 · F). Functions: `calculateAverage()`, `findHighest()` / `findLowest()` (for loops), `assignGrade()` (if/elseif/else chain), `gradeClass()` (`match`). Results are sorted with `usort()` by average (highest first) and shown in a colour-coded table (Rank, Name, Scores, Average, Highest, Lowest, Grade) plus class statistics. Edge cases in the data: all 100s, all 0s, a single 0, identical scores, and an average of exactly 90.0 → A.
 
-- **Homework 2 demo:** _add the YouTube/Drive link here_
+- **Homework 2 demo:** https://youtu.be/hU98rmwoDXM
 - **Run:** XAMPP → `http://localhost/INS3064/session02/grade_calculator.php`.
 - **Test:** `python3 tests/test-grade-calculator.py` (recomputes every row in Python, checks order and edge cases).
 
@@ -127,20 +160,23 @@ Sample data: 9 books, 8 authors, 6 publishers, 7 categories (2 sub-genres), 6 cu
 
 `session01/portfolio.php` is a single self-contained page: name, student ID, bio and a profile-photo placeholder, education (2 entries), 6 skills with a self-assessed level and progress bar, hobbies, and a footer `Last updated: <?= date('d M Y, H:i') ?>` generated on every request. All data sits in PHP variables at the top of the file and is printed with `echo` / `<?= ?>`; string interpolation (`"$name · Portfolio"`, `"Hi, I'm {$name}"`) and concatenation are both used. Embedded CSS only (no frameworks), responsive.
 
-- **Homework 1 demo:** _add the YouTube/Drive link here_
+- **Homework 1 demo:** https://youtu.be/W3O7eFfkScY
 - **Run:** XAMPP → `http://localhost/INS3064/session01/portfolio.php`, or `php -S localhost:8000` inside `session01/`.
 - **Test:** `python3 tests/test-portfolio.py` (PHP 8.3 + Apache container).
 
-## Files (Homework 4)
+## Homework 4: University database
+
+A MySQL database for a university course registration system: 6 tables, constraints and realistic sample data (Vietnamese names).
+
+### Files
 
 | File | Purpose |
 |---|---|
 | `university_db.sql` | The submission: creates `university_db`, 6 tables and sample data. Safe to re-run. |
 | `homework04.zip` | ZIP containing only `university_db.sql`, for the LMS upload. |
 | `tests/test-university-db.py` | Acceptance tests that run against a real MySQL server. |
-| `plans/` | Implementation plan. |
 
-## Schema
+### Schema
 
 ```
 departments 1──* instructors
@@ -169,7 +205,7 @@ Foreign key actions (all `ON UPDATE CASCADE`):
 | enrollments → students | `CASCADE` | removing a student removes their registrations |
 | enrollments → courses / semesters | `RESTRICT` | registered courses and semesters must be kept |
 
-## Run it
+### Run it
 
 **phpMyAdmin:** open the **SQL** tab (no database selected) → paste or import `university_db.sql` → **Go**.
 
@@ -181,7 +217,7 @@ mysql -u root -p < university_db.sql
 
 > The script drops and recreates `university_db`. Run it only on a practice server. Requires MySQL 8.0.16+ (for `CHECK`); tested on MySQL 8.4.
 
-## Test
+### Test
 
 The tests import the script (twice) into a disposable MySQL container and check tables, row counts, keys, referential actions, `CHECK` rules, rejected invalid rows and Vietnamese text round-trip.
 
@@ -191,7 +227,7 @@ docker run -d --name ins3064-homework04-mysql-261005 --network none \
 python3 tests/test-university-db.py        # 9 tests, all pass
 ```
 
-## Submission
+### Submission
 
 - **GitHub:** this repository (as requested by the instructor).
 - **LMS (from the assignment page):** upload `homework04.zip` and paste the unlisted YouTube video link by Sunday 23:59.
