@@ -106,6 +106,10 @@ Every caught error is appended to `calculator_errors.log` (same folder) as `[YYY
 
 ## Homework 7: Advanced SQL (Online Bookstore)
 
+**Homework 07 demo:** https://youtu.be/0Kd6Baj0eiI
+
+[![Watch the Homework 07 demo on YouTube](https://img.youtube.com/vi/0Kd6Baj0eiI/hqdefault.jpg)](https://youtu.be/0Kd6Baj0eiI)
+
 `bookstore_queries.sql` holds 10 queries against `bookstore_db` (Homework 6), each with a description and an expected-output block:
 
 | # | Technique | Returns |
@@ -123,6 +127,10 @@ Revenue excludes `cancelled` orders. `homework07.zip` is the LMS upload. Test: `
 
 ## Homework 6: Online Bookstore database design
 
+**Homework 06 demo:** https://youtu.be/yZLneDGxf7A
+
+[![Watch the Homework 06 demo on YouTube](https://img.youtube.com/vi/yZLneDGxf7A/hqdefault.jpg)](https://youtu.be/yZLneDGxf7A)
+
 | File | Purpose |
 |---|---|
 | `bookstore_erd.md` | Text ERD: entities, PK/FK, cardinality, 3NF notes. |
@@ -136,35 +144,52 @@ Sample data: 9 books, 8 authors, 6 publishers, 7 categories (2 sub-genres), 6 cu
 
 ## Homework 5: SQL queries
 
+**Homework 05 demo:** https://youtu.be/AQjmHI6T2pE
+
+[![Watch the Homework 05 demo on YouTube](https://img.youtube.com/vi/AQjmHI6T2pE/hqdefault.jpg)](https://youtu.be/AQjmHI6T2pE)
+
 `university_queries.sql` holds 10 queries (SELECT, WHERE, AND/OR, ORDER BY, LIMIT, LIKE, aggregates, GROUP BY + HAVING, 2-table JOIN, 4-table JOIN) against `university_db`, each with a description and expected output. `homework05.zip` is the LMS upload.
 
 **phpMyAdmin:** first import `university_db.sql` (below), select `university_db`, open the **SQL** tab and paste `university_queries.sql`.
 
 ## Homework 3: Dynamic Websites and Forms (Registration & Survey)
 
+**Homework 03 demo:** https://youtu.be/MGangYrSaMk
+
+[![Watch the Homework 03 demo on YouTube](https://img.youtube.com/vi/MGangYrSaMk/hqdefault.jpg)](https://youtu.be/MGangYrSaMk)
+
 `session03/` is a 3-page flow that shares data through `$_SESSION`: `register.php` (full name, email, password + confirm, age, gender) → `survey.php` (favorite language `<select>`, experience radio buttons, `interests[]` checkboxes) → `summary.php` (everything collected, with a "Start Over" button that runs `session_unset()` + `session_destroy()`). Each form POSTs to itself and is validated on the server (required fields, `FILTER_VALIDATE_EMAIL`, password ≥ 6 and matching, age 10–100 via `FILTER_VALIDATE_INT`, only known options, at least one interest); errors appear inline next to each field and the values are kept (never the passwords). On success `header('Location: …')` moves to the next page; later pages redirect back to `register.php` if the earlier step is missing. All output goes through `htmlspecialchars()`. Shared helpers and option lists: `common.php`; styles: `style.css`.
 
-- **Homework 3 demo:** https://youtu.be/MGangYrSaMk
 - **Run:** XAMPP → `http://localhost/INS3064/session03/register.php`.
 - **Test:** `python3 tests/test-registration-survey.py` (guards, validation, full flow, escaping, Start Over).
 
 ## Homework 2: Programming with PHP (Student Grade Calculator)
 
+**Homework 02 demo:** https://youtu.be/hU98rmwoDXM
+
+[![Watch the Homework 02 demo on YouTube](https://img.youtube.com/vi/hU98rmwoDXM/hqdefault.jpg)](https://youtu.be/hU98rmwoDXM)
+
 `session02/grade_calculator.php` holds 7 students (associative arrays with an indexed `scores` array) and computes, per student, the average (rounded to 1 decimal), highest, lowest and letter grade (A 90–100 · B 80–89 · C 70–79 · D 60–69 · F). Functions: `calculateAverage()`, `findHighest()` / `findLowest()` (for loops), `assignGrade()` (if/elseif/else chain), `gradeClass()` (`match`). Results are sorted with `usort()` by average (highest first) and shown in a colour-coded table (Rank, Name, Scores, Average, Highest, Lowest, Grade) plus class statistics. Edge cases in the data: all 100s, all 0s, a single 0, identical scores, and an average of exactly 90.0 → A.
 
-- **Homework 2 demo:** https://youtu.be/hU98rmwoDXM
 - **Run:** XAMPP → `http://localhost/INS3064/session02/grade_calculator.php`.
 - **Test:** `python3 tests/test-grade-calculator.py` (recomputes every row in Python, checks order and edge cases).
 
 ## Homework 1: Introduction to PHP (Personal Portfolio)
 
+**Homework 01 demo:** https://youtu.be/W3O7eFfkScY
+
+[![Watch the Homework 01 demo on YouTube](https://img.youtube.com/vi/W3O7eFfkScY/hqdefault.jpg)](https://youtu.be/W3O7eFfkScY)
+
 `session01/portfolio.php` is a single self-contained page: name, student ID, bio and a profile-photo placeholder, education (2 entries), 6 skills with a self-assessed level and progress bar, hobbies, and a footer `Last updated: <?= date('d M Y, H:i') ?>` generated on every request. All data sits in PHP variables at the top of the file and is printed with `echo` / `<?= ?>`; string interpolation (`"$name · Portfolio"`, `"Hi, I'm {$name}"`) and concatenation are both used. Embedded CSS only (no frameworks), responsive.
 
-- **Homework 1 demo:** https://youtu.be/W3O7eFfkScY
 - **Run:** XAMPP → `http://localhost/INS3064/session01/portfolio.php`, or `php -S localhost:8000` inside `session01/`.
 - **Test:** `python3 tests/test-portfolio.py` (PHP 8.3 + Apache container).
 
 ## Homework 4: University database
+
+**Homework 04 demo:** https://youtu.be/Df1El28h17M
+
+[![Watch the Homework 04 demo on YouTube](https://img.youtube.com/vi/Df1El28h17M/hqdefault.jpg)](https://youtu.be/Df1El28h17M)
 
 A MySQL database for a university course registration system: 6 tables, constraints and realistic sample data (Vietnamese names).
 
