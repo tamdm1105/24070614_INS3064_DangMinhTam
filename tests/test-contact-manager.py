@@ -1,4 +1,4 @@
-"""Homework 11 acceptance tests: contact_manager/ (OOP + MVC refactor of Homework 10).
+"""Homework 11 acceptance tests: session11/ (OOP + MVC refactor of Homework 10).
 
 Runs the app on real MySQL 8.4 + PHP 8.3/Apache, drives every route through public/index.php over HTTP
 (the same CRUD behaviour Homework 10 had), and checks the required MVC/OOP/autoloading structure.
@@ -13,7 +13,7 @@ import urllib.parse
 sys.path.insert(0, os.path.dirname(__file__))
 from php_mysql_stack import Stack  # noqa: E402
 
-APP_DIR = pathlib.Path(__file__).resolve().parent.parent / "contact_manager"
+APP_DIR = pathlib.Path(__file__).resolve().parent.parent / "session11"
 STACK = Stack("hw11", APP_DIR, 18110, "contact_manager")
 CSRF = re.compile(r'name="csrf" value="([0-9a-f]{64})"')
 
@@ -97,7 +97,7 @@ class ContactManagerMvcTests(unittest.TestCase):
     def test_root_redirects_to_public_and_source_is_not_served(self):
         status, url, _, _ = self.client.get("")
         self.assertEqual(status, 200)
-        self.assertTrue(url.endswith("/contact_manager/public/"), url)
+        self.assertTrue(url.endswith("/session11/public/"), url)
         for page in ["app/core/Database.php", "config/database.php", "app/views/layout.php"]:
             self.assertEqual(self.get(page)[0], 403, page)
 

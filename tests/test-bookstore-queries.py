@@ -5,8 +5,8 @@ import unittest
 
 CONTAINER = "ins3064-homework04-mysql-261005"  # same disposable container as test-bookstore-db.py
 ROOT = os.path.join(os.path.dirname(__file__), "..")
-SCHEMA_FILE = os.path.join(ROOT, "bookstore_db.sql")
-QUERIES_FILE = os.path.join(ROOT, "bookstore_queries.sql")
+SCHEMA_FILE = os.path.join(ROOT, "session06", "bookstore_db.sql")
+QUERIES_FILE = os.path.join(ROOT, "session07", "bookstore_queries.sql")
 EXPECTED_BLOCK = re.compile(r"/\* Expected output[^\n]*\n(.*?)\n\*/", re.S)
 
 

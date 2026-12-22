@@ -1,4 +1,4 @@
-"""Homework 14 acceptance tests: security hardening of product_app/ (CSRF 403 on every POST, output escaping,
+"""Homework 14 acceptance tests: security hardening of session15/ (CSRF 403 on every POST, output escaping,
 SQL-injection rules, security headers, login rate limiting, upload hardening, SECURITY_CHECKLIST.md).
 
 Runs a writable copy of the app on real MySQL 8.4 + PHP 8.3/Apache and attacks it over HTTP.
@@ -15,7 +15,7 @@ import urllib.parse
 sys.path.insert(0, os.path.dirname(__file__))
 from php_mysql_stack import Client, Stack  # noqa: E402
 
-APP_DIR = pathlib.Path(__file__).resolve().parent.parent / "product_app"
+APP_DIR = pathlib.Path(__file__).resolve().parent.parent / "session15"
 STACK = Stack("hw14", APP_DIR, 18140, "product_app", copy=True)
 CSRF = re.compile(r'name="csrf_token" value="([0-9a-f]{64})"')
 HEADERS = {

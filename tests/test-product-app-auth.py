@@ -1,4 +1,4 @@
-"""Homework 13 acceptance tests: authentication for product_app/ (register, login, sessions,
+"""Homework 13 acceptance tests: authentication for session15/ (register, login, sessions,
 remember-me cookie, logout, protected routes, profile, change password).
 
 Runs the app on real MySQL 8.4 + PHP 8.3/Apache and drives it over HTTP with cookie-aware clients.
@@ -14,7 +14,7 @@ import urllib.parse
 sys.path.insert(0, os.path.dirname(__file__))
 from php_mysql_stack import Client, Stack  # noqa: E402
 
-APP_DIR = pathlib.Path(__file__).resolve().parent.parent / "product_app"
+APP_DIR = pathlib.Path(__file__).resolve().parent.parent / "session15"
 STACK = Stack("hw13", APP_DIR, 18130, "product_app", copy=True)
 CSRF = re.compile(r'name="csrf_token" value="([0-9a-f]{64})"')
 

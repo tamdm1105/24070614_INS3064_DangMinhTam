@@ -4,7 +4,7 @@ import unittest
 
 CONTAINER = "ins3064-homework04-mysql-261005"  # fixed name: tests only ever touch this disposable container
 DATABASE = "university_db"
-SQL_FILE = os.path.join(os.path.dirname(__file__), "..", "university_db.sql")
+SQL_FILE = os.path.join(os.path.dirname(__file__), "..", "session04", "university_db.sql")
 
 
 def mysql(sql, *, database=DATABASE, check=True):
